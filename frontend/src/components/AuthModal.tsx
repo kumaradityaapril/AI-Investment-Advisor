@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { Lock, Mail, AlertCircle, ArrowRight, X, User as UserIcon } from "lucide-react";
 
@@ -24,6 +24,13 @@ export default function AuthModal({
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://ai-investment-advisor-api.onrender.com";
+      fetch(`${apiUrl}/health`, { mode: "cors" }).catch(() => {});
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 

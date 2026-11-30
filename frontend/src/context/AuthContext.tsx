@@ -59,6 +59,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
+    // Non-blocking pre-warm to wake up Render server on initial page load
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://ai-investment-advisor-api.onrender.com";
+    fetch(`${apiUrl}/health`, { mode: "cors" }).catch(() => {});
     refreshUser();
   }, [refreshUser]);
 
@@ -76,10 +79,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setAuthToken(data.access_token);
       setToken(data.access_token);
 
-      // Fetch user profile immediately
-      const userData = await apiRequest<User>("/auth/me");
-      setUser(userData);
+      // Optimistic user state for instant redirect without blocking UI
+      setUser({ id: 0, email, name: email.split("@")[0] });
       router.push("/dashboard");
+
+      // Sync verified profile data in background
+      apiRequest<User>("/auth/me")
+        .then((userData) => setUser(userData))
+        .catch(() => {});
     } finally {
       setIsLoading(false);
     }

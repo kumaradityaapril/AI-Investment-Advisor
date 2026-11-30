@@ -227,16 +227,16 @@ export default function ProfilePage() {
 
         <main className="flex-1 pt-28 pb-20 px-4 sm:px-8 lg:px-12 2xl:px-16 max-w-[1600px] mx-auto w-full">
           {/* HEADER CONTEXT */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between pb-8 border-b border-slate-200 gap-4 mb-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between pb-8 border-b border-white/10 gap-4 mb-8">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-indigo-50 border border-indigo-100 text-indigo-700 font-semibold text-xs tracking-wider uppercase mb-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-500" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-semibold text-xs tracking-wider uppercase mb-2">
+                <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 <span>Deterministic Financial Profile Engine</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-display tracking-tight">
+              <h1 className="text-3xl sm:text-4xl font-extrabold text-white font-display tracking-tight">
                 Investor Profile &amp; Risk Blueprint
               </h1>
-              <p className="text-sm sm:text-base text-slate-500 max-w-2xl mt-1">
+              <p className="text-sm sm:text-base text-zinc-400 max-w-2xl mt-1">
                 Calibrate your income, expenses, liquid buffers, and risk score. Every figure is saved to the database and used for deterministic shortfall calculation and AI advice.
               </p>
             </div>
@@ -245,14 +245,14 @@ export default function ProfilePage() {
               <div
                 className={`p-4 rounded-2xl flex items-center gap-3 text-sm font-medium ${
                   statusMessage.type === "success"
-                    ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-                    : "bg-rose-50 text-rose-800 border border-rose-200"
+                    ? "bg-emerald-950/70 text-emerald-300 border border-emerald-500/40"
+                    : "bg-rose-950/70 text-rose-300 border border-rose-500/40"
                 }`}
               >
                 {statusMessage.type === "success" ? (
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0" />
+                  <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0" />
                 ) : (
-                  <AlertCircle className="w-5 h-5 text-rose-600 flex-shrink-0" />
+                  <AlertCircle className="w-5 h-5 text-rose-400 flex-shrink-0" />
                 )}
                 <span>{statusMessage.text}</span>
               </div>
@@ -264,22 +264,22 @@ export default function ProfilePage() {
             {/* COLUMN 1: FINANCIAL BASELINE (7 COLS) */}
             <div className="lg:col-span-7 space-y-8">
               {/* Cash Flow Form Card */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
-                <div className="flex items-center justify-between pb-6 border-b border-slate-100 mb-6">
+              <div className="rounded-3xl p-6 sm:p-8 bg-zinc-900/60 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.15)]">
+                <div className="flex items-center justify-between pb-6 border-b border-white/10 mb-6">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
                       <Wallet className="w-5 h-5" />
                     </div>
                     <div>
-                      <h2 className="text-lg font-bold text-slate-900 font-display">
+                      <h2 className="text-lg font-bold text-white font-display">
                         Cash Flow &amp; Balance Sheet
                       </h2>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-zinc-400">
                         Monthly inflows, living costs, and accumulated capital
                       </p>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-300 border border-white/10">
                     Live Sync
                   </span>
                 </div>
@@ -287,7 +287,7 @@ export default function ProfilePage() {
                 <form onSubmit={handleUpdateProfile} className="space-y-6">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
                         Monthly Income (₹)
                       </label>
                       <input
@@ -297,13 +297,13 @@ export default function ProfilePage() {
                         onChange={(e) =>
                           setProfile({ ...profile, monthly_income: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-50 text-sm font-semibold text-slate-900 outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-xl border border-white/15 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm font-semibold text-white bg-zinc-950/90 placeholder-zinc-500 outline-none transition-all"
                         placeholder="e.g. 100000"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
                         Monthly Expenses (₹)
                       </label>
                       <input
@@ -313,13 +313,13 @@ export default function ProfilePage() {
                         onChange={(e) =>
                           setProfile({ ...profile, monthly_expenses: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-50 text-sm font-semibold text-slate-900 outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-xl border border-white/15 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm font-semibold text-white bg-zinc-950/90 placeholder-zinc-500 outline-none transition-all"
                         placeholder="e.g. 60000"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
                         Emergency Savings (₹)
                       </label>
                       <input
@@ -329,13 +329,13 @@ export default function ProfilePage() {
                         onChange={(e) =>
                           setProfile({ ...profile, savings: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-50 text-sm font-semibold text-slate-900 outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-xl border border-white/15 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm font-semibold text-white bg-zinc-950/90 placeholder-zinc-500 outline-none transition-all"
                         placeholder="e.g. 300000"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
                         Existing Investments (₹)
                       </label>
                       <input
@@ -345,29 +345,29 @@ export default function ProfilePage() {
                         onChange={(e) =>
                           setProfile({ ...profile, existing_investments: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-50 text-sm font-semibold text-slate-900 outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-xl border border-white/15 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm font-semibold text-white bg-zinc-950/90 placeholder-zinc-500 outline-none transition-all"
                         placeholder="e.g. 1400000"
                       />
                     </div>
                   </div>
 
                   {/* Derived Metrics Preview Banner */}
-                  <div className="grid grid-cols-3 gap-4 p-5 rounded-2xl bg-indigo-50/50 border border-indigo-100">
+                  <div className="grid grid-cols-3 gap-4 p-5 rounded-2xl bg-zinc-950/80 backdrop-blur-md border border-white/10 shadow-inner">
                     <div>
-                      <span className="text-[11px] text-slate-500 font-medium">Monthly Surplus</span>
-                      <p className="text-lg font-bold text-slate-900 font-display">
+                      <span className="text-[11px] text-zinc-400 font-medium">Monthly Surplus</span>
+                      <p className="text-lg font-bold text-white font-display">
                         ₹{surplus.toLocaleString("en-IN")}
                       </p>
                     </div>
                     <div>
-                      <span className="text-[11px] text-slate-500 font-medium">Savings Rate</span>
-                      <p className="text-lg font-bold text-indigo-700 font-display">
+                      <span className="text-[11px] text-zinc-400 font-medium">Savings Rate</span>
+                      <p className="text-lg font-bold text-emerald-400 font-display">
                         {savingsRate}%
                       </p>
                     </div>
                     <div>
-                      <span className="text-[11px] text-slate-500 font-medium">Emergency Buffer</span>
-                      <p className="text-lg font-bold text-emerald-700 font-display">
+                      <span className="text-[11px] text-zinc-400 font-medium">Emergency Buffer</span>
+                      <p className="text-lg font-bold text-emerald-400 font-display">
                         {emergencyCoverage} mos
                       </p>
                     </div>
@@ -376,7 +376,7 @@ export default function ProfilePage() {
                   <button
                     type="submit"
                     disabled={isSavingProfile}
-                    className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-semibold text-sm shadow-md shadow-indigo-100 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                    className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-zinc-950 font-bold text-sm shadow-[0_0_20px_rgba(16,185,129,0.35)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
                   >
                     {isSavingProfile ? "Saving to Backend..." : "Save Financial Baseline"}
                   </button>
@@ -384,22 +384,22 @@ export default function ProfilePage() {
               </div>
 
               {/* Goals Management Card */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
-                <div className="flex items-center justify-between pb-6 border-b border-slate-100 mb-6">
+              <div className="rounded-3xl p-6 sm:p-8 bg-zinc-900/60 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.15)]">
+                <div className="flex items-center justify-between pb-6 border-b border-white/10 mb-6">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
                       <Target className="w-5 h-5" />
                     </div>
                     <div>
-                      <h2 className="text-lg font-bold text-slate-900 font-display">
+                      <h2 className="text-lg font-bold text-white font-display">
                         Financial Goals Ledger
                       </h2>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-zinc-400">
                         Grounded target targets used for deterministic shortfall calculations
                       </p>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700">
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-950/80 text-emerald-300 border border-emerald-500/30">
                     {goals.length} Registered
                   </span>
                 </div>
@@ -407,36 +407,36 @@ export default function ProfilePage() {
                 {/* Goals List */}
                 <div className="space-y-3 mb-6">
                   {goals.length === 0 ? (
-                    <div className="p-8 text-center rounded-2xl bg-slate-50 border border-dashed border-slate-200">
-                      <Target className="w-8 h-8 text-slate-300 mx-auto mb-2" />
-                      <p className="text-sm font-medium text-slate-600">No financial goals added yet.</p>
-                      <p className="text-xs text-slate-400 mt-1">Add your first target below to calibrate shortfall analysis.</p>
+                    <div className="p-8 text-center rounded-2xl bg-zinc-950/60 border border-dashed border-zinc-800">
+                      <Target className="w-8 h-8 text-zinc-500 mx-auto mb-2" />
+                      <p className="text-sm font-medium text-zinc-300">No financial goals added yet.</p>
+                      <p className="text-xs text-zinc-500 mt-1">Add your first target below to calibrate shortfall analysis.</p>
                     </div>
                   ) : (
                     goals.map((g) => (
                       <div
                         key={g.id}
-                        className="flex items-center justify-between p-4 rounded-2xl bg-slate-50/70 border border-slate-200/70 hover:bg-white hover:shadow-xs transition-all"
+                        className="flex items-center justify-between p-4 rounded-2xl bg-zinc-950/70 backdrop-blur-md border border-white/10 hover:border-emerald-500/30 transition-all"
                       >
                         <div>
                           <div className="flex items-center gap-2">
-                            <h4 className="text-sm font-bold text-slate-900">{g.title}</h4>
-                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700">
+                            <h4 className="text-sm font-bold text-white">{g.title}</h4>
+                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 uppercase">
                               {g.goal_type}
                             </span>
                           </div>
-                          <div className="flex items-center gap-4 text-xs text-slate-500 mt-1">
-                            <span>Target: <strong className="text-slate-800">₹{Number(g.target_amount).toLocaleString("en-IN")}</strong></span>
-                            <span>Horizon: <strong className="text-slate-800">{g.time_horizon_months} mos</strong></span>
+                          <div className="flex items-center gap-4 text-xs text-zinc-400 mt-1">
+                            <span>Target: <strong className="text-zinc-200">₹{Number(g.target_amount).toLocaleString("en-IN")}</strong></span>
+                            <span>Horizon: <strong className="text-zinc-200">{g.time_horizon_months} mos</strong></span>
                             {g.planned_monthly_investment && (
-                              <span>SIP: <strong className="text-slate-800">₹{Number(g.planned_monthly_investment).toLocaleString("en-IN")}/mo</strong></span>
+                              <span>SIP: <strong className="text-zinc-200">₹{Number(g.planned_monthly_investment).toLocaleString("en-IN")}/mo</strong></span>
                             )}
                           </div>
                         </div>
 
                         <button
                           onClick={() => handleDeleteGoal(g.id)}
-                          className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors"
+                          className="p-2 text-zinc-400 hover:text-rose-400 hover:bg-rose-950/40 rounded-xl transition-colors cursor-pointer"
                           title="Delete Goal"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -447,28 +447,28 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Add Goal Form */}
-                <form onSubmit={handleCreateGoal} className="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-4">
-                  <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                    <Plus className="w-4 h-4 text-indigo-600" /> Add New Goal Target
+                <form onSubmit={handleCreateGoal} className="p-5 rounded-2xl bg-zinc-950/80 backdrop-blur-md border border-white/10 space-y-4 shadow-inner">
+                  <h4 className="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                    <Plus className="w-4 h-4 text-emerald-400" /> Add New Goal Target
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-600 mb-1">Goal Title</label>
+                      <label className="block text-[11px] font-semibold text-zinc-300 mb-1">Goal Title</label>
                       <input
                         type="text"
                         required
                         value={newGoalTitle}
                         onChange={(e) => setNewGoalTitle(e.target.value)}
                         placeholder="e.g. Buy Family Home"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium bg-white outline-none focus:border-indigo-600"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs font-medium bg-zinc-900/90 text-white placeholder-zinc-500 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 transition-all"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-600 mb-1">Goal Type</label>
+                      <label className="block text-[11px] font-semibold text-zinc-300 mb-1">Goal Type</label>
                       <select
                         value={newGoalType}
                         onChange={(e) => setNewGoalType(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium bg-white outline-none focus:border-indigo-600"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs font-medium bg-zinc-900/90 text-white outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 transition-all"
                       >
                         <option value="Retirement">Retirement</option>
                         <option value="Real Estate">Real Estate</option>
@@ -478,7 +478,7 @@ export default function ProfilePage() {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-600 mb-1">Target Amount (₹)</label>
+                      <label className="block text-[11px] font-semibold text-zinc-300 mb-1">Target Amount (₹)</label>
                       <input
                         type="number"
                         required
@@ -486,11 +486,11 @@ export default function ProfilePage() {
                         value={newGoalTarget}
                         onChange={(e) => setNewGoalTarget(e.target.value)}
                         placeholder="e.g. 5000000"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium bg-white outline-none focus:border-indigo-600"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs font-medium bg-zinc-900/90 text-white placeholder-zinc-500 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 transition-all"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-600 mb-1">Horizon (Months)</label>
+                      <label className="block text-[11px] font-semibold text-zinc-300 mb-1">Horizon (Months)</label>
                       <input
                         type="number"
                         required
@@ -498,7 +498,7 @@ export default function ProfilePage() {
                         value={newGoalHorizonMonths}
                         onChange={(e) => setNewGoalHorizonMonths(e.target.value)}
                         placeholder="e.g. 60"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium bg-white outline-none focus:border-indigo-600"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs font-medium bg-zinc-900/90 text-white placeholder-zinc-500 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 transition-all"
                       />
                     </div>
                   </div>
@@ -506,7 +506,7 @@ export default function ProfilePage() {
                   <button
                     type="submit"
                     disabled={isAddingGoal}
-                    className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-70"
+                    className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-zinc-950 font-bold text-xs shadow-[0_0_15px_rgba(16,185,129,0.35)] transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-70"
                   >
                     {isAddingGoal ? "Adding Goal..." : "Add Goal Target"}
                   </button>
@@ -516,23 +516,23 @@ export default function ProfilePage() {
 
             {/* COLUMN 2: RISK ASSESSMENT QUESTIONNAIRE (5 COLS) */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
-                <div className="flex items-center justify-between pb-6 border-b border-slate-100 mb-6">
+              <div className="rounded-3xl p-6 sm:p-8 bg-zinc-900/60 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.15)]">
+                <div className="flex items-center justify-between pb-6 border-b border-white/10 mb-6">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
                       <TrendingUp className="w-5 h-5" />
                     </div>
                     <div>
-                      <h2 className="text-lg font-bold text-slate-900 font-display">
+                      <h2 className="text-lg font-bold text-white font-display">
                         Risk Calibration
                       </h2>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-zinc-400">
                         SEBI-standard risk tolerance questionnaire
                       </p>
                     </div>
                   </div>
                   {riskAssessment && (
-                    <span className="text-xs font-bold px-3 py-1 rounded-md bg-indigo-100 text-indigo-800 uppercase tracking-wide">
+                    <span className="text-xs font-bold px-3 py-1 rounded-md bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 uppercase tracking-wide">
                       {riskAssessment.risk_category}
                     </span>
                   )}
@@ -540,17 +540,17 @@ export default function ProfilePage() {
 
                 {/* Active Risk Score Display */}
                 {riskAssessment && (
-                  <div className="p-5 rounded-2xl bg-indigo-50/60 border border-indigo-100 mb-6 flex items-center justify-between">
+                  <div className="p-5 rounded-2xl bg-zinc-950/80 backdrop-blur-md border border-emerald-500/30 mb-6 flex items-center justify-between shadow-inner">
                     <div>
-                      <span className="text-xs text-indigo-800 font-medium">Assessed Risk Score</span>
-                      <h3 className="text-2xl font-black text-indigo-900 font-display">
+                      <span className="text-xs text-emerald-400 font-medium">Assessed Risk Score</span>
+                      <h3 className="text-2xl font-black text-white font-display">
                         {riskAssessment.risk_score} / 20
                       </h3>
-                      <p className="text-[11px] text-indigo-700 mt-0.5">
-                        Tier: <strong className="capitalize">{riskAssessment.risk_category}</strong>
+                      <p className="text-[11px] text-zinc-400 mt-0.5">
+                        Tier: <strong className="capitalize text-emerald-300">{riskAssessment.risk_category}</strong>
                       </p>
                     </div>
-                    <div className="w-12 h-12 rounded-xl bg-white border-2 border-indigo-600 flex items-center justify-center font-bold text-sm text-indigo-900 shadow-xs">
+                    <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center font-bold text-sm text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
                       {riskAssessment.risk_score}
                     </div>
                   </div>
@@ -559,7 +559,7 @@ export default function ProfilePage() {
                 <div className="space-y-6">
                   {/* Q1 */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-800 mb-2">
+                    <label className="block text-xs font-bold text-zinc-200 mb-2">
                       1. Investment Experience
                     </label>
                     <select
@@ -567,7 +567,7 @@ export default function ProfilePage() {
                       onChange={(e) =>
                         setRiskAnswers({ ...riskAnswers, investment_experience: parseInt(e.target.value) })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50/50 outline-none focus:border-indigo-600 font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs bg-zinc-950/90 text-white outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 font-medium"
                     >
                       <option value={0}>Novice (FDs &amp; Savings only) [0 pts]</option>
                       <option value={1}>Beginner (Mutual Funds for &lt; 2 yrs) [1 pt]</option>
@@ -579,7 +579,7 @@ export default function ProfilePage() {
 
                   {/* Q2 */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-800 mb-2">
+                    <label className="block text-xs font-bold text-zinc-200 mb-2">
                       2. Primary Horizon
                     </label>
                     <select
@@ -587,7 +587,7 @@ export default function ProfilePage() {
                       onChange={(e) =>
                         setRiskAnswers({ ...riskAnswers, time_horizon: parseInt(e.target.value) })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50/50 outline-none focus:border-indigo-600 font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs bg-zinc-950/90 text-white outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 font-medium"
                     >
                       <option value={0}>Less than 1 year (High liquidity needed) [0 pts]</option>
                       <option value={1}>1 to 3 years [1 pt]</option>
@@ -599,7 +599,7 @@ export default function ProfilePage() {
 
                   {/* Q3 */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-800 mb-2">
+                    <label className="block text-xs font-bold text-zinc-200 mb-2">
                       3. Reaction to 20% Portfolio Drop
                     </label>
                     <select
@@ -607,7 +607,7 @@ export default function ProfilePage() {
                       onChange={(e) =>
                         setRiskAnswers({ ...riskAnswers, loss_reaction: parseInt(e.target.value) })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50/50 outline-none focus:border-indigo-600 font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs bg-zinc-950/90 text-white outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 font-medium"
                     >
                       <option value={0}>Panic and liquidate everything immediately [0 pts]</option>
                       <option value={1}>Move part to fixed deposits to stop bleeding [1 pt]</option>
@@ -619,7 +619,7 @@ export default function ProfilePage() {
 
                   {/* Q4 */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-800 mb-2">
+                    <label className="block text-xs font-bold text-zinc-200 mb-2">
                       4. Growth Preference
                     </label>
                     <select
@@ -627,7 +627,7 @@ export default function ProfilePage() {
                       onChange={(e) =>
                         setRiskAnswers({ ...riskAnswers, growth_preference: parseInt(e.target.value) })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50/50 outline-none focus:border-indigo-600 font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs bg-zinc-950/90 text-white outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 font-medium"
                     >
                       <option value={0}>Preserve capital strictly (Accept ~5-6% returns) [0 pts]</option>
                       <option value={1}>Modest capital growth with minimal drawdowns [1 pt]</option>
@@ -639,7 +639,7 @@ export default function ProfilePage() {
 
                   {/* Q5 */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-800 mb-2">
+                    <label className="block text-xs font-bold text-zinc-200 mb-2">
                       5. Income Stability
                     </label>
                     <select
@@ -647,7 +647,7 @@ export default function ProfilePage() {
                       onChange={(e) =>
                         setRiskAnswers({ ...riskAnswers, financial_stability: parseInt(e.target.value) })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50/50 outline-none focus:border-indigo-600 font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs bg-zinc-950/90 text-white outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 font-medium"
                     >
                       <option value={0}>Unpredictable or commission-dependent [0 pts]</option>
                       <option value={1}>Freelance / Project-based contracts [1 pt]</option>
@@ -661,7 +661,7 @@ export default function ProfilePage() {
                     type="button"
                     onClick={handleSubmitRisk}
                     disabled={isSubmittingRisk}
-                    className="w-full py-3.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-semibold text-xs shadow-md shadow-indigo-100 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-zinc-950 font-bold text-xs shadow-[0_0_20px_rgba(16,185,129,0.35)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
                   >
                     {isSubmittingRisk ? "Evaluating Score..." : "Calibrate & Save Risk Tier"}
                   </button>

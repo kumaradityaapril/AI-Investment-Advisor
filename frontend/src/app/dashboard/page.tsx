@@ -217,80 +217,80 @@ export default function DashboardPage() {
           {/* SPREAD OUT 4-COLUMN KPI METRIC CARDS */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             {/* Card 1 */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+            <div className="rounded-3xl p-6 bg-zinc-900/60 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.15)] hover:border-emerald-500/40 transition-all flex flex-col justify-between">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
                   Total Tracked Wealth
                 </span>
-                <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
                   <TrendingUp className="w-5 h-5" />
                 </div>
               </div>
               <div>
-                <h2 className="text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                <h2 className="text-3xl font-extrabold text-white font-display tracking-tight drop-shadow-sm">
                   {totalWealth}
                 </h2>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-zinc-400 mt-1">
                   Liquid savings + active investments
                 </p>
               </div>
             </div>
 
             {/* Card 2 */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+            <div className="rounded-3xl p-6 bg-zinc-900/60 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.15)] hover:border-emerald-500/40 transition-all flex flex-col justify-between">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
                   Monthly Surplus
                 </span>
-                <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
                   <Wallet className="w-5 h-5" />
                 </div>
               </div>
               <div>
-                <h2 className="text-3xl font-extrabold text-emerald-700 font-display tracking-tight">
+                <h2 className="text-3xl font-extrabold text-emerald-400 font-display tracking-tight drop-shadow-sm">
                   {monthlySurplus}
                 </h2>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-zinc-400 mt-1">
                   Disposable capital for monthly SIPs
                 </p>
               </div>
             </div>
 
             {/* Card 3 */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+            <div className="rounded-3xl p-6 bg-zinc-900/60 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.15)] hover:border-emerald-500/40 transition-all flex flex-col justify-between">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
                   Savings Rate
                 </span>
-                <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
                   <PieIcon className="w-5 h-5" />
                 </div>
               </div>
               <div>
-                <h2 className="text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                <h2 className="text-3xl font-extrabold text-white font-display tracking-tight drop-shadow-sm">
                   {savingsRate}
                 </h2>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-zinc-400 mt-1">
                   Percentage of income retained
                 </p>
               </div>
             </div>
 
             {/* Card 4 */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+            <div className="rounded-3xl p-6 bg-zinc-900/60 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.15)] hover:border-emerald-500/40 transition-all flex flex-col justify-between">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
                   Emergency Buffer
                 </span>
-                <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
               </div>
               <div>
-                <h2 className="text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                <h2 className="text-3xl font-extrabold text-white font-display tracking-tight drop-shadow-sm">
                   {emergencyMonths}
                 </h2>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-zinc-400 mt-1">
                   Living expense coverage in savings
                 </p>
               </div>
@@ -302,36 +302,36 @@ export default function DashboardPage() {
             {/* LEFT 8 COLS: GOALS & CASH FLOW ANALYSIS */}
             <div className="lg:col-span-8 space-y-8">
               {/* Financial Goals Tracking Section */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
-                <div className="flex items-center justify-between pb-6 border-b border-slate-100 mb-6">
+              <div className="rounded-3xl p-6 sm:p-8 bg-zinc-900/60 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.15)]">
+                <div className="flex items-center justify-between pb-6 border-b border-white/10 mb-6">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
                       <Target className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-bold text-slate-900 font-display">
+                      <h3 className="text-lg font-bold text-white font-display">
                         Active Financial Goals &amp; Shortfall
                       </h3>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-zinc-400">
                         Calculated against current SIP and monthly contribution capacity
                       </p>
                     </div>
                   </div>
                   <Link
                     href="/profile"
-                    className="text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+                    className="text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
                   >
                     Manage Goals &rarr;
                   </Link>
                 </div>
 
                 {goals.length === 0 ? (
-                  <div className="p-8 text-center rounded-2xl bg-slate-50 border border-dashed border-slate-200">
-                    <Target className="w-8 h-8 text-slate-300 mx-auto mb-2" />
-                    <p className="text-sm font-medium text-slate-600">No active goals registered.</p>
+                  <div className="p-8 text-center rounded-2xl bg-zinc-950/60 border border-dashed border-zinc-800">
+                    <Target className="w-8 h-8 text-zinc-500 mx-auto mb-2" />
+                    <p className="text-sm font-medium text-zinc-300">No active goals registered.</p>
                     <Link
                       href="/profile"
-                      className="inline-block mt-3 px-4 py-2 rounded-xl bg-indigo-700 text-white text-xs font-semibold"
+                      className="inline-block mt-3 px-4 py-2 rounded-xl bg-emerald-500 text-zinc-950 text-xs font-bold hover:bg-emerald-400 transition-all shadow-[0_0_15px_rgba(16,185,129,0.3)]"
                     >
                       Add a Goal in Profile
                     </Link>
@@ -347,30 +347,30 @@ export default function DashboardPage() {
                       return (
                         <div
                           key={g.id}
-                          className="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                          className="p-5 rounded-2xl bg-zinc-950/70 backdrop-blur-md border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-emerald-500/30 transition-all"
                         >
                           <div>
                             <div className="flex items-center gap-2">
-                              <h4 className="text-base font-bold text-slate-900">{g.title}</h4>
-                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 uppercase">
+                              <h4 className="text-base font-bold text-white">{g.title}</h4>
+                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 uppercase">
                                 {g.goal_type}
                               </span>
                             </div>
-                            <div className="flex items-center gap-4 text-xs text-slate-500 mt-1">
-                              <span>Target: <strong className="text-slate-800">₹{Number(g.target_amount).toLocaleString("en-IN")}</strong></span>
-                              <span>Horizon: <strong className="text-slate-800">{g.time_horizon_months} mos</strong></span>
+                            <div className="flex items-center gap-4 text-xs text-zinc-400 mt-1">
+                              <span>Target: <strong className="text-zinc-200">₹{Number(g.target_amount).toLocaleString("en-IN")}</strong></span>
+                              <span>Horizon: <strong className="text-zinc-200">{g.time_horizon_months} mos</strong></span>
                             </div>
                           </div>
 
                           <div className="flex sm:flex-col sm:items-end justify-between items-center">
                             {shortfall > 0 ? (
-                              <div className="flex items-center gap-1.5 text-xs text-rose-700 font-semibold bg-rose-50 px-3 py-1.5 rounded-xl border border-rose-200">
-                                <AlertCircle className="w-4 h-4 text-rose-600" />
+                              <div className="flex items-center gap-1.5 text-xs text-rose-300 font-semibold bg-rose-950/60 px-3 py-1.5 rounded-xl border border-rose-500/40">
+                                <AlertCircle className="w-4 h-4 text-rose-400" />
                                 <span>₹{shortfall.toLocaleString("en-IN")}/mo Shortfall</span>
                               </div>
                             ) : (
-                              <div className="flex items-center gap-1.5 text-xs text-emerald-700 font-semibold bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200">
-                                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                              <div className="flex items-center gap-1.5 text-xs text-emerald-300 font-semibold bg-emerald-950/60 px-3 py-1.5 rounded-xl border border-emerald-500/40">
+                                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                                 <span>On Track</span>
                               </div>
                             )}
@@ -383,16 +383,16 @@ export default function DashboardPage() {
               </div>
 
               {/* Interactive AI Advisor Consultation */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
-                <div className="flex items-center gap-3 pb-6 border-b border-slate-100 mb-6">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
+              <div className="rounded-3xl p-6 sm:p-8 bg-zinc-900/60 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.15)]">
+                <div className="flex items-center gap-3 pb-6 border-b border-white/10 mb-6">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
                     <Sparkles className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-slate-900 font-display">
+                    <h3 className="text-lg font-bold text-white font-display">
                       Ask AI Investment Advisor
                     </h3>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-zinc-400">
                       Direct consultation backed by hybrid RAG and your actual balance sheet
                     </p>
                   </div>
@@ -405,15 +405,15 @@ export default function DashboardPage() {
                       value={promptQuery}
                       onChange={(e) => setPromptQuery(e.target.value)}
                       placeholder="e.g. How can I resolve my monthly shortfall using index funds vs PPF?"
-                      className="w-full pl-4 pr-12 py-3.5 rounded-2xl border border-slate-200 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-50 text-sm outline-none text-slate-900 bg-slate-50/50"
+                      className="w-full pl-4 pr-12 py-3.5 rounded-2xl border border-white/15 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm outline-none text-white bg-zinc-950/90 placeholder-zinc-500 transition-all"
                     />
                     <button
                       type="submit"
                       disabled={isGenerating || !promptQuery.trim()}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white flex items-center justify-center transition-all disabled:opacity-50 cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-zinc-950 font-bold flex items-center justify-center transition-all disabled:opacity-50 cursor-pointer shadow-[0_0_15px_rgba(16,185,129,0.35)]"
                     >
                       {isGenerating ? (
-                        <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                        <div className="w-4 h-4 border-2 border-zinc-950/40 border-t-zinc-950 rounded-full animate-spin"></div>
                       ) : (
                         <Send className="w-4 h-4" />
                       )}
@@ -421,45 +421,45 @@ export default function DashboardPage() {
                   </div>
 
                   {advisorError && (
-                    <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+                    <div className="p-4 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-300 text-xs">
                       {advisorError}
                     </div>
                   )}
 
                   {aiAnswer && (
-                    <div className="mt-4 p-6 rounded-2xl bg-indigo-50/60 border border-indigo-100 space-y-4">
-                      <div className="flex items-center justify-between border-b border-indigo-100 pb-3">
-                        <span className="text-xs font-bold text-indigo-900 uppercase tracking-wider flex items-center gap-1.5">
-                          <Sparkles className="w-4 h-4 text-indigo-600" />
+                    <div className="mt-4 p-6 rounded-2xl bg-zinc-950/80 backdrop-blur-md border border-emerald-500/30 space-y-4 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+                      <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                        <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                          <Sparkles className="w-4 h-4 text-emerald-400" />
                           Advisor Recommendation
                         </span>
-                        <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">
+                        <span className="text-[11px] font-semibold text-emerald-300 bg-emerald-950/80 border border-emerald-500/30 px-2.5 py-0.5 rounded-md">
                           100% Mathematically Validated
                         </span>
                       </div>
                       <div className="space-y-4">
-                        <p className="text-sm text-slate-800 leading-relaxed whitespace-pre-wrap">
+                        <p className="text-sm text-zinc-200 leading-relaxed whitespace-pre-wrap">
                           {aiAnswer.overall_assessment || aiAnswer.summary_narrative || aiAnswer.recommendation || JSON.stringify(aiAnswer, null, 2)}
                         </p>
                         {Array.isArray(aiAnswer.recommendations) && aiAnswer.recommendations.length > 0 && (
                           <div className="space-y-3 pt-2">
-                            <h5 className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                            <h5 className="text-xs font-bold text-zinc-300 uppercase tracking-wider">
                               Actionable Recommendations
                             </h5>
                             {aiAnswer.recommendations.map((rec: { title: string; explanation: string; suggested_action: string; priority: string }, idx: number) => (
-                              <div key={idx} className="bg-white p-3.5 rounded-xl border border-indigo-100 shadow-xs space-y-1">
+                              <div key={idx} className="bg-zinc-900/80 p-4 rounded-xl border border-white/10 space-y-1.5">
                                 <div className="flex items-center justify-between">
-                                  <span className="font-semibold text-xs text-slate-900">{rec.title}</span>
+                                  <span className="font-semibold text-xs text-white">{rec.title}</span>
                                   <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-md ${
-                                    rec.priority === "high" ? "bg-rose-50 text-rose-700 border border-rose-100" :
-                                    rec.priority === "medium" ? "bg-amber-50 text-amber-700 border border-amber-100" :
-                                    "bg-slate-50 text-slate-600 border border-slate-200"
+                                    rec.priority === "high" ? "bg-rose-950/80 text-rose-300 border border-rose-500/40" :
+                                    rec.priority === "medium" ? "bg-amber-950/80 text-amber-300 border border-amber-500/40" :
+                                    "bg-zinc-800 text-zinc-300 border border-zinc-700"
                                   }`}>
                                     {rec.priority}
                                   </span>
                                 </div>
-                                <p className="text-xs text-slate-600">{rec.explanation}</p>
-                                <p className="text-xs font-medium text-indigo-700 pt-0.5">
+                                <p className="text-xs text-zinc-400">{rec.explanation}</p>
+                                <p className="text-xs font-semibold text-emerald-400 pt-0.5">
                                   Action: {rec.suggested_action}
                                 </p>
                               </div>
@@ -467,8 +467,8 @@ export default function DashboardPage() {
                           </div>
                         )}
                         {Array.isArray(aiAnswer.limitations) && aiAnswer.limitations.length > 0 && (
-                          <div className="pt-2 text-[11px] text-slate-500 space-y-1 border-t border-indigo-100/60">
-                            <span className="font-semibold block text-slate-600">Disclosures & Limitations:</span>
+                          <div className="pt-2 text-[11px] text-zinc-400 space-y-1 border-t border-white/10">
+                            <span className="font-semibold block text-zinc-300">Disclosures & Limitations:</span>
                             <ul className="list-disc pl-4 space-y-0.5">
                               {aiAnswer.limitations.map((lim: string, i: number) => (
                                 <li key={i}>{lim}</li>
@@ -486,115 +486,115 @@ export default function DashboardPage() {
             {/* RIGHT 4 COLS: RISK TIER & MODULE DIRECTORY */}
             <div className="lg:col-span-4 space-y-6">
               {/* Risk Profile Card */}
-              <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-3">
+              <div className="rounded-3xl p-6 bg-zinc-900/60 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.15)]">
+                <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider block mb-3">
                   SEBI Risk Calibration
                 </span>
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h4 className="text-2xl font-black text-slate-900 font-display capitalize">
+                    <h4 className="text-2xl font-black text-white font-display capitalize">
                       {risk?.risk_category || "Moderate"}
                     </h4>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      Calibrated score: <strong>{risk?.risk_score ?? 12} / 20</strong>
+                    <p className="text-xs text-zinc-400 mt-0.5">
+                      Calibrated score: <strong className="text-emerald-400">{risk?.risk_score ?? 12} / 20</strong>
                     </p>
                   </div>
-                  <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-base border border-indigo-100">
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-base shadow-[0_0_15px_rgba(16,185,129,0.2)]">
                     {risk?.risk_score ?? 12}
                   </div>
                 </div>
 
-                <div className="w-full bg-slate-100 h-2.5 rounded-md overflow-hidden mb-4">
+                <div className="w-full bg-zinc-800 h-2.5 rounded-full overflow-hidden mb-4">
                   <div
-                    className="bg-gradient-to-r from-emerald-500 via-amber-500 to-rose-500 h-full rounded-md"
+                    className="bg-gradient-to-r from-emerald-500 via-amber-500 to-rose-500 h-full rounded-full"
                     style={{ width: `${((risk?.risk_score ?? 12) / 20) * 100}%` }}
                   ></div>
                 </div>
 
                 <Link
                   href="/profile"
-                  className="block text-center py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-indigo-700 transition-colors"
+                  className="block text-center py-2.5 rounded-xl bg-zinc-950/80 hover:bg-zinc-800 border border-white/10 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
                 >
                   Recalibrate Risk Score &rarr;
                 </Link>
               </div>
 
               {/* Fast Module Switcher */}
-              <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs space-y-3">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-2">
+              <div className="rounded-3xl p-6 bg-zinc-900/60 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.15)] space-y-3">
+                <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider block mb-2">
                   Advisor Workspaces
                 </span>
 
                 <Link
                   href="/scenarios"
-                  className="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-indigo-50/50 hover:border-indigo-200 border border-slate-100 transition-all group"
+                  className="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-950/60 hover:bg-zinc-900/90 border border-white/10 hover:border-emerald-500/30 transition-all group"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
                       <Sliders className="w-4 h-4" />
                     </div>
                     <div>
-                      <h5 className="text-xs font-bold text-slate-900 group-hover:text-indigo-700">
+                      <h5 className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
                         What-if Scenarios
                       </h5>
-                      <p className="text-[11px] text-slate-500">Simulate monthly SIP adjustments</p>
+                      <p className="text-[11px] text-zinc-400">Simulate monthly SIP adjustments</p>
                     </div>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-4 h-4 text-zinc-500 group-hover:translate-x-0.5 group-hover:text-emerald-400 transition-all" />
                 </Link>
 
                 <Link
                   href="/compare"
-                  className="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-indigo-50/50 hover:border-indigo-200 border border-slate-100 transition-all group"
+                  className="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-950/60 hover:bg-zinc-900/90 border border-white/10 hover:border-emerald-500/30 transition-all group"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
                       <TrendingUp className="w-4 h-4" />
                     </div>
                     <div>
-                      <h5 className="text-xs font-bold text-slate-900 group-hover:text-indigo-700">
+                      <h5 className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
                         Asset Comparator
                       </h5>
-                      <p className="text-[11px] text-slate-500">FD vs PPF vs Equity Index Funds</p>
+                      <p className="text-[11px] text-zinc-400">FD vs PPF vs Equity Index Funds</p>
                     </div>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-4 h-4 text-zinc-500 group-hover:translate-x-0.5 group-hover:text-emerald-400 transition-all" />
                 </Link>
 
                 <Link
                   href="/research"
-                  className="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-indigo-50/50 hover:border-indigo-200 border border-slate-100 transition-all group"
+                  className="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-950/60 hover:bg-zinc-900/90 border border-white/10 hover:border-emerald-500/30 transition-all group"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
                       <Sparkles className="w-4 h-4" />
                     </div>
                     <div>
-                      <h5 className="text-xs font-bold text-slate-900 group-hover:text-indigo-700">
+                      <h5 className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
                         Research Agent
                       </h5>
-                      <p className="text-[11px] text-slate-500">Multi-step autonomous agent</p>
+                      <p className="text-[11px] text-zinc-400">Multi-step autonomous agent</p>
                     </div>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-4 h-4 text-zinc-500 group-hover:translate-x-0.5 group-hover:text-emerald-400 transition-all" />
                 </Link>
 
                 <Link
                   href="/history"
-                  className="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-indigo-50/50 hover:border-indigo-200 border border-slate-100 transition-all group"
+                  className="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-950/60 hover:bg-zinc-900/90 border border-white/10 hover:border-emerald-500/30 transition-all group"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
                       <FileText className="w-4 h-4" />
                     </div>
                     <div>
-                      <h5 className="text-xs font-bold text-slate-900 group-hover:text-indigo-700">
+                      <h5 className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
                         Analysis History &amp; Diff
                       </h5>
-                      <p className="text-[11px] text-slate-500">Side-by-side snapshot comparison</p>
+                      <p className="text-[11px] text-zinc-400">Side-by-side snapshot comparison</p>
                     </div>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-4 h-4 text-zinc-500 group-hover:translate-x-0.5 group-hover:text-emerald-400 transition-all" />
                 </Link>
               </div>
             </div>

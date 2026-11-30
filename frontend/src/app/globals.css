@@ -182,7 +182,7 @@ html, body {
 /* Institutional Matte Dark Theme Overrides for Core Platform Pages */
 .bg-white {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
-  background-color: rgba(14, 18, 24, 0.45) !important;
+  background-color: rgba(14, 18, 24, 0.65) !important;
   backdrop-filter: blur(24px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
@@ -191,7 +191,7 @@ html, body {
   box-shadow: 
     0 20px 50px -10px rgba(0, 0, 0, 0.75),
     inset 0 1px 1px 0 rgba(255, 255, 255, 0.4) !important;
-  color: #f8fafc;
+  color: #f8fafc !important;
 }
 
 .bg-white:hover {
@@ -204,17 +204,73 @@ html, body {
   transition: all 0.25s ease-out;
 }
 
-.border-slate-200,
-.border-slate-200\/80,
-.border-slate-200\/90,
-.border-slate-200\/70,
-.border-slate-100 {
-  border-color: rgba(255, 255, 255, 0.09) !important;
+/* Catch ALL light/slate/indigo background variations regardless of opacity */
+[class*="bg-slate-50"],
+[class*="bg-slate-100"],
+[class*="bg-slate-200"],
+[class*="bg-indigo-50"],
+[class*="bg-indigo-100"],
+[class*="bg-blue-50"],
+[class*="bg-zinc-100"],
+[class*="bg-gray-50"],
+[class*="bg-gray-100"],
+.bg-slate-50,
+.bg-slate-100,
+.bg-\[\#eff4ff\],
+.bg-\[\#f8f9ff\],
+.bg-\[\#f1f5f9\] {
+  background: rgba(12, 16, 22, 0.85) !important;
+  background-color: rgba(12, 16, 22, 0.85) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #f8fafc !important;
+}
+
+/* Universal High-Visibility Form Controls */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  background-color: rgba(10, 13, 20, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+  font-weight: 500 !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4) !important;
+}
+
+select option {
+  background-color: #0b0e14 !important;
+  color: #ffffff !important;
+  padding: 8px 12px !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1 !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25) !important;
+  outline: none !important;
+}
+
+/* High-Contrast Typography */
+label {
+  color: #cbd5e1 !important;
+  font-weight: 600 !important;
+}
+
+h1, h2, h3, h4, h5, h6, strong {
+  color: #ffffff !important;
 }
 
 .text-slate-900,
 .text-\[\#0b1c30\] {
-  color: #f8fafc !important;
+  color: #ffffff !important;
 }
 
 .text-slate-800 {
@@ -232,14 +288,15 @@ html, body {
 
 .text-slate-500,
 .text-\[\#777586\] {
-  color: #64748b !important;
+  color: #cbd5e1 !important;
 }
 
-.bg-slate-50,
-.bg-slate-100,
-.bg-\[\#eff4ff\],
-.bg-\[\#f8f9ff\] {
-  background-color: rgba(10, 14, 20, 0.6) !important;
+.border-slate-200,
+.border-slate-200\/80,
+.border-slate-200\/90,
+.border-slate-200\/70,
+.border-slate-100 {
+  border-color: rgba(255, 255, 255, 0.12) !important;
 }
 
 .bg-indigo-700,
@@ -256,13 +313,13 @@ html, body {
 
 .bg-indigo-50,
 .bg-indigo-100 {
-  background-color: rgba(6, 78, 59, 0.35) !important;
+  background-color: rgba(6, 78, 59, 0.45) !important;
   color: #6ee7b7 !important;
 }
 
 .border-indigo-100,
 .border-indigo-200 {
-  border-color: rgba(16, 185, 129, 0.3) !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
 }
 
 .hover\:bg-indigo-800:hover,
