@@ -1,92 +1,120 @@
-# AI Investment Advisor — Production-Grade Autonomous Wealth Advisory System
+# AI Investment Advisor — Full-Stack Grounded Wealth Intelligence Platform
 
-[![Python](https://img.shields.io/badge/Python-3.13-blue.svg)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.4-black.svg)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.3-61DAFB.svg)](https://react.dev/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.142-009688.svg)](https://fastapi.tiangolo.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%20%2B%20pgvector-336791.svg)](https://github.com/pgvector/pgvector)
-[![Gemini](https://img.shields.io/badge/Google%20GenAI-Gemini%202.5%20%2F%201.5-4285F4.svg)](https://ai.google.dev/)
 [![LangGraph](https://img.shields.io/badge/LangGraph-Agentic%20Orchestration-orange.svg)](https://www.langchain.com/langgraph)
-[![Tests](https://img.shields.io/badge/Tests-167%20Passed%20%28100%25%29-brightgreen.svg)](#test-suite--quality-metrics)
+[![Groq](https://img.shields.io/badge/Groq-openai%2Fgpt--oss--120b-F55036.svg)](https://groq.com/)
+[![Gemini](https://img.shields.io/badge/Google%20GenAI-Gemini%20Embeddings%20%26%20Rerank-4285F4.svg)](https://ai.google.dev/)
 
-An enterprise-ready, evidence-grounded AI Investment Advisory platform. Built with **FastAPI**, **PostgreSQL with pgvector**, **Google Gemini SDK (`google-genai`)**, and **LangGraph**. Designed from the ground up for strict regulatory compliance, mathematical determinism, and zero-hallucination guarantees.
+An enterprise-grade, **zero-hallucination AI Investment Advisory platform** that combines deterministic financial mathematics, **PostgreSQL `pgvector` Hybrid RAG**, **LangGraph** autonomous research, and multi-layer regulatory guardrails inside a modern **Next.js** dark glassmorphic web application.
 
----
-
-## Key Highlights & Architectural Pillars
-
-1. **Deterministic Financial Math First**: All numerical metrics (SIP future value, lump-sum compounding, surplus, debt-to-income, goal shortfalls) are computed deterministically using Python's `Decimal` with exact banker's rounding. The LLM is never permitted to perform ungrounded arithmetic.
-2. **Hybrid RAG (Vector + BM25 Full-Text + Reciprocal Rank Fusion)**: Financial documents (PDF statements, portfolios) are parsed, chunked, and embedded into pgvector (768-dim HNSW). Queries run hybrid vector cosine similarity + PostgreSQL full-text search (`to_tsvector`), fused via RRF and reranked by Gemini.
-3. **Multi-Layer Guardrail & Evidence Grounding Engine**:
-   - **Verifiable Chunk ID Enforcement**: Every recommendation citing document evidence is verified against database ownership records.
-   - **Numerical Claim Coverage**: Every currency amount and percentage in AI explanations must be declared in a structured ledger verified against trusted context.
-   - **No-Guarantee & Safety Policy**: Rejection of promises, fixed-return claims on volatile assets, and unhedged concentration risks.
-4. **Autonomous AI Research Agent (LangGraph)**: Controlled agentic workflow that gathers external financial guidelines, parses statutory rules (e.g. Section 80C, PPF, Sovereign Gold Bonds), cross-validates sources, and outputs citation-backed reports.
-5. **Scenario Simulation Engine**: Simulates hypothetical adjustments (SIP step-ups, income shifts, expense spikes, return variations) and generates year-by-year compounding trajectories.
-6. **Analysis History & Memory Diff**: Tracks snapshots over time and generates deterministic delta comparisons (net worth trajectory, goal progress, risk shifts) with Gemini narrative summaries.
-7. **Empirical AI Evaluation Framework**: Automated evaluation suite with 6 benchmark test cases scoring financial accuracy, groundedness, disclaimer compliance, and safety.
+* **Live Frontend (Vercel):** [ai-investment-advisor-inky.vercel.app](https://ai-investment-advisor-inky.vercel.app)
+* **Live Backend API (Render):** [ai-investment-advisor-api.onrender.com](https://ai-investment-advisor-api.onrender.com) (`/docs` for Swagger UI)
 
 ---
 
-## Architecture Diagrams
+## What Is This Project?
 
-### 1. Overall System Architecture
+Generic AI chatbots frequently hallucinate financial figures, invent compounding projections, or make unsafe investment promises. **AI Investment Advisor** solves this by separating **mathematical truth** from **natural-language explanation**:
+
+1. **Deterministic Backend First:** Every income surplus, savings rate, emergency buffer, goal shortfall, SIP future value, and lump-sum return is computed deterministically in Python using fixed-precision `Decimal` arithmetic—never guessed by an LLM.
+2. **User-Scoped Hybrid RAG (`pgvector`):** Investors can upload personal financial PDFs (portfolio statements, fund factsheets, tax reports). Documents are extracted, chunked, embedded into **768-dimensional vectors**, and searched using both semantic cosine similarity (HNSW index) and keyword search (`TSVECTOR` + GIN index) fused via **Reciprocal Rank Fusion (RRF)** and reranked.
+3. **Strict Anti-Hallucination Guardrails:** Every AI output is checked against a **Numerical Claim Ledger**, **Document Ownership & Chunk Verification**, and **SEBI/Safety Language Policies** before reaching the user.
+
+---
+
+## Core Features
+
+* **Investor Profile, Goals & SEBI Risk Calibration (`/profile`, `/dashboard`):**
+  * Tracks monthly income, living expenses, liquid savings, existing investments, and multi-horizon financial goals.
+  * Computes monthly surplus, savings rate %, emergency runway (months), and per-goal monthly contribution shortfalls.
+  * 5-question risk calibration (0–20 score) mapped deterministically to `conservative`, `moderate`, or `aggressive` risk tiers.
+* **Document Ingestion & Hybrid RAG (`/documents`):**
+  * Secure PDF upload (MIME/magic-byte/size validation), text extraction (`pymupdf` / `pymupdf4llm`), chunking, and idempotent vector indexing (`gemini-embedding-001`, 768 dims).
+  * Hybrid search combining dense `pgvector` cosine distance (`HNSW`) + PostgreSQL full-text search (`GIN`), merged with RRF ($k=60$) and contextual reranking.
+* **Grounded AI Investment Advisor (`/dashboard`, `/advisor/analyze`):**
+  * Answers personalized wealth questions using the user's live financial context + retrieved document chunks.
+  * Outputs structured JSON with actionable recommendations, disclosures, and verified citations.
+* **Autonomous Research Agent (`/research`):**
+  * **LangGraph** state-machine workflow that plans research steps, queries indexed user documents, runs deterministic calculations, cross-checks Indian regulatory/tax rules (e.g., LTCG, PPF, Section 80C, SGBs), and compiles an evidence-backed dossier.
+* **Multi-Asset Investment Comparator (`/compare`):**
+  * Compares 2 to 5 instruments (e.g., Bank FD, Nifty 50 Index Fund, PPF, Sovereign Gold Bonds) side-by-side for Monthly SIP or Lump Sum horizons with exact `Decimal` future value math and unbiased suitability trade-offs.
+* **Financial "What-If" Scenario Simulator (`/scenarios`):**
+  * Simulates hypothetical SIP step-ups, lump-sum additions, return rate changes, and time horizons with baseline vs. scenario comparisons and preset templates.
+* **Safety Audit Ledger ("Why This Plan?") (`/why-this-plan`):**
+  * Transparent numerical claim audit log and SEBI compliance checklist verifying every figure back to database calculations.
+* **Analysis History & Snapshot Diff (`/history`):**
+  * Stores point-in-time consultation snapshots (`AnalysisHistory`) and computes deterministic metric deltas between any two snapshots while flagging superseded advice.
+
+---
+
+## Tech Stack & Cloud Infrastructure
+
+| Layer | Technology | Role |
+| :--- | :--- | :--- |
+| **Frontend** | Next.js 16.4, React 19, TypeScript, Tailwind CSS v4, Three.js, Lucide Icons | Dark glassmorphic UI, 3D hero showcase, interactive dashboards & simulators (deployed on **Vercel**) |
+| **Backend API** | FastAPI, Uvicorn, SQLAlchemy 2, Alembic, Pydantic v2 | REST APIs, JWT auth, security headers, rate limiting, audit logging (deployed on **Render**) |
+| **Database & Vector DB** | PostgreSQL 16 + **`pgvector` (`0.5.0`)** | Unified relational + vector store (`HNSW` cosine index + `GIN` `TSVECTOR` index) hosted on **Neon** (cloud) / Docker (local) |
+| **LLM & Embeddings** | Groq (`openai/gpt-oss-120b`), Google Gemini (`gemini-embedding-001`, `gemini-2.5-flash`) | Structured JSON advisory generation, 768-dim embeddings, contextual reranking |
+| **Agent Orchestration** | LangGraph & LangChain Core | Multi-step stateful financial research agent |
+| **PDF Processing** | `pymupdf`, `pymupdf4llm`, `pymupdf_layout` | Layout-aware PDF text extraction & page-preserving chunking |
+| **Security & Auth** | `PyJWT`, `argon2-cffi`, `pwdlib` | Argon2 password hashing, HS256 JWT bearer auth, per-user SQL ownership isolation |
+
+---
+
+## Architecture Overview
+
+### 1. System Architecture
 
 ```mermaid
 flowchart TB
-    subgraph ClientLayer["Client & Ingestion Layer"]
-        User["Investor / Web Client"]
-        DocUpload["Document Ingestion (PDFs)"]
+    subgraph ClientLayer["Frontend (Next.js 16 on Vercel)"]
+        UI["Dashboard, Profile, Documents, Compare, Scenarios, Research, History, Safety Audits"]
     end
 
-    subgraph FastAPILayer["FastAPI Application Gateway"]
-        AuthMiddleware["JWT Authentication & RBAC"]
-        RateLimiter["Rate Limiting & Correlation ID"]
-        Router["API Routers (/advisor, /scenarios, /comparison, etc.)"]
+    subgraph FastAPILayer["FastAPI Gateway (Render)"]
+        Auth["JWT Auth + Rate Limiter + Security Headers + Audit Middleware"]
+        Routers["API Routers (/auth, /profile, /goals, /documents, /advisor, /research, /scenarios, /investment-comparison)"]
     end
 
-    subgraph CoreServices["Domain & Calculation Engines"]
-        ContextService["Financial Context Engine"]
-        CalcEngine["Deterministic Calculation Engine (Decimal)"]
-        SimulatorService["Scenario Simulation Service"]
-        DiffService["Analysis History & Diff Engine"]
-        ResearchAgent["LangGraph AI Research Agent"]
+    subgraph Engines["Domain, Math & Agent Engines"]
+        Context["Financial Context & Decimal Math Engine"]
+        CompareSim["Comparator & Scenario Simulator"]
+        HistoryDiff["History & Snapshot Diff Engine"]
+        LangGraphAgent["LangGraph Autonomous Research Agent"]
     end
 
-    subgraph RAGPipeline["Hybrid RAG & Retrieval Engine"]
-        PDFParser["PyMuPDF / PDF Plumber Extractor"]
-        Embedder["text-embedding-004 (768d)"]
-        HybridSearch["Hybrid Retrieval (HNSW Vector + BM25 tsvector)"]
-        RRF["Reciprocal Rank Fusion (k=60)"]
-        Reranker["Gemini Contextual Reranker"]
+    subgraph RAG["Hybrid RAG Pipeline"]
+        PDF["PyMuPDF PDF Extractor & Chunker"]
+        Embed["gemini-embedding-001 (768-dim)"]
+        Search["HNSW Vector Search + GIN Full-Text Search"]
+        RRF["Reciprocal Rank Fusion (k=60) + Reranker"]
     end
 
-    subgraph Guardrails["Security & Verification Guardrails"]
-        ClaimValidator["Numerical Claim Coverage Ledger"]
-        EvidenceValidator["Evidence Ownership & State Guard"]
-        SafetyValidator["Unsafe Language & Anti-Guarantee Filter"]
+    subgraph Guardrails["Anti-Hallucination Guardrails"]
+        Claims["Numerical Claim Ledger Validator"]
+        Evidence["Chunk Ownership & Status Validator"]
+        Safety["Prohibited Guarantee & SEBI Compliance Filter"]
     end
 
-    subgraph DataStore["Persistence & AI Services"]
-        PG[("PostgreSQL 16 + pgvector (Port 5433)")]
-        GeminiAPI["Google Gemini 2.5 / 1.5 Pro via google-genai"]
+    subgraph Storage["Persistence & AI Providers"]
+        DB[("Neon PostgreSQL 16 + pgvector")]
+        LLM["Groq (openai/gpt-oss-120b) & Google Gemini"]
     end
 
-    User --> AuthMiddleware
-    DocUpload --> Router
-    AuthMiddleware --> RateLimiter --> Router
-    Router --> ContextService & SimulatorService & DiffService & ResearchAgent
-    ContextService --> CalcEngine
-    Router --> HybridSearch
-    HybridSearch --> Embedder --> PG
-    HybridSearch --> RRF --> Reranker --> CoreServices
-    CoreServices --> GeminiAPI
-    GeminiAPI --> Guardrails
-    Guardrails --> ClaimValidator & EvidenceValidator & SafetyValidator
-    ClaimValidator --> ContextService
-    EvidenceValidator --> PG
-    Guardrails --> Router
+    UI --> Auth --> Routers
+    Routers --> Context & CompareSim & HistoryDiff & LangGraphAgent
+    Routers --> PDF --> Embed --> DB
+    Routers --> Search --> DB
+    Search --> RRF --> Context
+    Context & CompareSim & HistoryDiff & LangGraphAgent --> LLM
+    LLM --> Guardrails
+    Claims & Evidence & Safety --> Routers
 ```
 
-### 2. Database Entity-Relationship (ER) Diagram
+### 2. Core Database Schema
 
 ```mermaid
 erDiagram
@@ -100,6 +128,7 @@ erDiagram
     users {
         int id PK
         string email UK
+        string name
         string hashed_password
         boolean is_active
         datetime created_at
@@ -123,7 +152,6 @@ erDiagram
         numeric target_amount
         int time_horizon_months
         numeric planned_monthly_investment
-        datetime created_at
     }
 
     risk_assessments {
@@ -140,11 +168,8 @@ erDiagram
         int user_id FK
         string original_filename
         string stored_filename
-        string content_type
-        int file_size_bytes
         string status
         string indexing_status
-        datetime created_at
     }
 
     document_chunks {
@@ -167,216 +192,182 @@ erDiagram
     }
 ```
 
-### 3. AI Advisor Evidence-Grounded Hybrid RAG Pipeline
+### 3. Hybrid RAG & Anti-Hallucination Flow
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor User as Investor
-    participant API as /advisor/analyze
-    participant Context as Financial Context Engine
+    actor Investor
+    participant API as POST /advisor/analyze
+    participant Context as Decimal Context Engine
     participant RAG as Hybrid Retrieval (pgvector + BM25)
-    participant Rerank as Gemini Reranker
-    participant Gemini as Gemini LLM (Structured JSON)
-    participant Guard as Output Guardrails & Ledger
-    participant DB as PostgreSQL 16
+    participant LLM as Groq / Gemini (Structured JSON)
+    participant Guard as Output Guardrails
+    participant DB as PostgreSQL + pgvector
 
-    User->>API: POST /advisor/analyze {"question": "..."}
-    API->>Context: build_financial_context(user_id)
-    Context->>DB: Fetch Profile, Goals, Risk & compute Metrics (Decimal)
-    DB-->>Context: Context Data
-    Context-->>API: Validated FinancialContext
-    API->>RAG: hybrid_search(query, user_id, top_k=10)
-    RAG->>DB: Cosine Vector Search (<=>) & Full-Text Search (@@)
-    DB-->>RAG: Vector matches & BM25 matches
-    RAG->>API: Fusion Candidates (RRF score)
-    API->>Rerank: rerank_chunks(candidates, question)
-    Rerank-->>API: Top-5 Verified RerankedChunk
-    API->>Gemini: generate_content(System Prompt + Context + Documents)
-    Gemini-->>API: AIAdvisorGenerationResponse JSON
-    API->>Guard: validate_and_enforce_advisor_output()
-    Guard->>Guard: 1. Check prohibited guarantee language
-    Guard->>Guard: 2. Verify all numbers declared in claims ledger
-    Guard->>Guard: 3. Verify evidence chunks in DB with status='processed'
-    Guard-->>API: Verified Advisor Response
-    API->>DB: Save snapshot to AnalysisHistory
-    API-->>User: 200 OK (Analysis + Verified Claims + Citations + Disclaimer)
-```
-
-### 4. LangGraph AI Research Agent Workflow
-
-```mermaid
-stateDiagram-v2
-    [*] --> PlanResearch : User Question
-    PlanResearch --> ExecuteTool : Identify Knowledge Needs
-    state ExecuteTool {
-        [*] --> FinancialInformationLookup : Instrument Info
-        [*] --> MarketContextSearch : Benchmark Data
-        [*] --> RegulatoryDatabaseQuery : Tax/RBI/SEBI Guidelines
-    }
-    ExecuteTool --> EvaluateFindings : Evidence Collected
-    EvaluateFindings --> ExecuteTool : Missing Critical Information (iter < max)
-    EvaluateFindings --> SynthesizeReport : Sufficient Grounded Evidence
-    SynthesizeReport --> ValidateCitations : Check Source Grounding
-    ValidateCitations --> [*] : Verified Research Report
+    Investor->>API: Ask investment question
+    API->>Context: Build verified profile, goals, risk & metrics
+    Context->>DB: Load user financial records
+    API->>RAG: Run HNSW cosine + GIN tsvector + RRF (k=60) + rerank
+    DB-->>RAG: Top-K user-owned DocumentChunks
+    API->>LLM: Prompt with strict financial context + retrieved chunks
+    LLM-->>API: Structured JSON response + financial_claims + citations
+    API->>Guard: Verify claim numbers, chunk ownership & no-guarantee policy
+    Guard-->>API: Verified response + statutory disclaimer
+    API->>DB: Persist AnalysisHistory snapshot
+    API-->>Investor: Return grounded plan
 ```
 
 ---
 
-## Technical Decision Rationale
+## Project Structure
 
-| Architectural Decision | Chosen Solution | Evaluated Alternative | Technical Justification |
-| :--- | :--- | :--- | :--- |
-| **Backend Framework** | **FastAPI** | Flask, Django | High-performance asynchronous support (`asyncio`), automatic OpenAPI / Swagger documentation generation, and native Pydantic V2 data validation. |
-| **Vector Storage** | **PostgreSQL + pgvector** | Pinecone, ChromaDB, Weaviate | Unified ACID database for relational profiles and vector embeddings. Eliminates distributed transactions, simplifies cross-user security isolation (`user_id` filters in SQL), and supports HNSW cosine indexes. |
-| **Hybrid Search** | **HNSW Vector + BM25 Full-Text + RRF** | Pure Semantic Search | Pure vector search frequently misses exact financial terms (e.g., "Section 80C", "PPF", specific fund tickers). Reciprocal Rank Fusion (RRF $k=60$) balances semantic relevance with lexical precision. |
-| **Financial Calculations** | **Python `Decimal`** | Floating-point (`float`), LLM math | Floating-point arithmetic suffers from IEEE 754 precision errors. LLMs frequently hallucinate compounding values. All cash flows, future values, and goal progress are computed deterministically. |
-| **LLM Orchestration** | **`google-genai` SDK + LangGraph** | Heavy LangChain monolithic chains | Native Google GenAI SDK offers first-class structured JSON schema enforcement (`response_schema=BaseModel`), rapid inference, and low overhead. LangGraph provides transparent state transitions for multi-step research. |
-| **Guardrails & Safety** | **Deterministic Claim & Evidence Ledger** | Pure LLM Self-Reflection | LLMs cannot reliably self-evaluate hallucinations. Hardcoded regex, numerical claim coverage, and database foreign-key checks ensure ungrounded numbers never reach the user. |
-
----
-
-## API Catalog & Endpoint Reference
-
-Access the interactive Swagger UI at `http://localhost:8000/docs` or ReDoc at `http://localhost:8000/redoc`.
-
-### Authentication & Profile Management
-- `POST /auth/register` — Register a new investor account.
-- `POST /auth/login` — Authenticate and receive JWT bearer token.
-- `GET /profile/me` — Retrieve active investor financial profile.
-- `PUT /profile/me` — Create or update monthly income, expenses, liquid savings, and existing investments.
-
-### Financial Goals & Risk Assessment
-- `POST /goals` — Create a goal (retirement, emergency fund, education, wealth creation).
-- `GET /goals` — List all active goals with target amounts and monthly contribution shortfalls.
-- `DELETE /goals/{goal_id}` — Soft/hard delete a goal.
-- `POST /risk-assessments` — Submit standardized risk assessment questionnaire (scores 0–20, mapped to `conservative`, `moderate`, `aggressive`).
-- `GET /risk-assessments/latest` — Retrieve user's latest risk profile.
-
-### Document Intelligence & Hybrid RAG
-- `POST /documents/upload` — Upload financial PDF statement (validates MIME, size, magic bytes).
-- `POST /documents/{document_id}/index` — Trigger chunking, embedding generation (`text-embedding-004`), and HNSW indexing.
-- `GET /documents` — List uploaded documents and indexing statuses.
-- `POST /search/hybrid` — Execute hybrid search across user's documents.
-
-### AI Investment Advisory
-- `POST /advisor/analyze` — Request personalized, evidence-grounded investment analysis. Enforces numerical claim ledger and verified citations.
-- `POST /advisor/research` — Launch autonomous LangGraph research agent for complex market and regulatory inquiries.
-
-### Investment Comparison & Analysis History
-- `POST /investment-comparison/compare` — Compare 2 to 5 options side-by-side with deterministic future value projections and objective Gemini trade-off analysis.
-- `GET /analysis-history` — Paginated history of prior advisor analyses.
-- `GET /analysis-history/{analysis_id}` — Retrieve specific analysis snapshot.
-- `POST /analysis-history/diff` — Compute quantitative delta between two historical snapshots (goal progress, risk shift, net worth change) with AI explanation.
-
-### Financial Scenario Simulator
-- `POST /scenarios/simulate` — Simulate hypothetical adjustments (e.g. ₹5,000 SIP increase, 10% income cut) and receive year-by-year compounding trajectory.
+```text
+AI INVESTMENT ADVISOR/
+├── backend/
+│   ├── alembic/                      # Database migrations (pgvector schema, tables, indexes)
+│   ├── app/
+│   │   ├── api/                      # FastAPI route handlers (auth, profile, goals, advisor, documents, research, scenarios, comparison)
+│   │   ├── core/                     # Config, DB session, JWT security, rate limiting, audit & security headers middleware
+│   │   ├── evaluation/               # AI evaluation benchmarks & scoring harness
+│   │   ├── models/                   # SQLAlchemy ORM models (User, Profile, Goal, RiskAssessment, Document, DocumentChunk, AnalysisHistory)
+│   │   ├── schemas/                  # Pydantic v2 request/response & guardrail schemas
+│   │   ├── services/                 # Financial math, PDF extraction, chunking, embeddings, hybrid RAG, reranking, LangGraph research, guardrails
+│   │   └── main.py                   # FastAPI entrypoint, CORS, exception handlers, /health endpoints
+│   ├── test_*.py                     # Automated pytest suite (unit, integration, RAG, guardrails, security)
+│   ├── pytest.ini                    # Pytest discovery settings
+│   └── requirements.txt              # Backend Python dependencies
+├── frontend/
+│   ├── src/
+│   │   ├── app/                      # Next.js App Router pages (/dashboard, /profile, /documents, /compare, /scenarios, /research, /history, /why-this-plan, /login, /register)
+│   │   ├── components/               # Navbar, Footer, AuthModal, HeroWealthShowcase3D, ProtectedRoute, TiltCard, reactbits
+│   │   ├── context/                  # AuthContext (JWT session, background health pre-warming, optimistic login)
+│   │   └── lib/                      # Typed API client & auth token storage helpers
+│   └── package.json                  # Next.js 16, React 19, Tailwind CSS v4, Three.js
+├── demo_documents/                   # Sample investor PDFs for live demonstrations
+├── test_documents/                   # Sample PDF portfolios for testing
+├── docs/                             # Additional architectural notes
+├── docker-compose.yml                # Local PostgreSQL 16 + pgvector container (port 5433)
+└── Procfile                          # Production start command for Render
+```
 
 ---
 
-## Quickstart & Installation Guide
+## API Reference
+
+Interactive Swagger docs are served at `/docs` and ReDoc at `/redoc`.
+
+### Health & Diagnostics
+* `GET /health` — Service health and middleware status.
+* `GET /health/db` — PostgreSQL connectivity check.
+* `GET /health/vector` — Verifies `pgvector` extension vector distance operations.
+
+### Authentication & Investor Profile
+* `POST /auth/register` — Register a new investor account (Argon2 password hash).
+* `POST /auth/login` — Authenticate and receive a JWT Bearer token.
+* `GET /auth/me` — Get current authenticated user info.
+* `GET /profile/me` | `PUT /profile/me` — Read or update income, expenses, liquid savings, and investments.
+* `POST /goals` | `GET /goals` | `GET /goals/{goal_id}` | `PUT /goals/{goal_id}` | `DELETE /goals/{goal_id}` — Manage financial goals.
+* `POST /risk-assessments` | `GET /risk-assessments/latest` — Submit or fetch SEBI-style risk assessment.
+* `GET /financial-analysis/me` — Deterministic `Decimal` financial analysis & per-goal shortfall breakdown.
+
+### Documents & Hybrid RAG
+* `GET /documents` — List uploaded documents with processing & indexing status and chunk counts.
+* `POST /documents/upload` — Upload a financial PDF (validates file type, size, and signature).
+* `POST /documents/{document_id}/process` — Extract text from the uploaded PDF.
+* `POST /documents/{document_id}/index` — Chunk text, generate 768-dim embeddings, and store in `document_chunks`.
+* `GET /documents/{document_id}/text` — Retrieve extracted document text.
+
+### Advisory, Research, Comparison, Scenarios & History
+* `POST /advisor/analyze` — Run grounded AI wealth analysis using user context + Hybrid RAG + output guardrails.
+* `GET /advisor/history` | `GET /advisor/history/{analysis_id}` | `DELETE /advisor/history/{analysis_id}` — Manage saved analysis snapshots.
+* `POST /advisor/history/diff` — Compute deterministic deltas and stale-advice analysis between two snapshots.
+* `POST /advisor/research` & `POST /research` — Run the autonomous LangGraph multi-step research agent.
+* `POST /investment-comparison/compare` — Compare 2–5 investment options with deterministic projections and trade-offs.
+* `GET /scenarios/templates` | `POST /scenarios/simulate` — Fetch preset templates or run "What-If" compounding simulations.
+
+---
+
+## Local Setup & Running
 
 ### Prerequisites
-- Python 3.11+ (Python 3.13 supported)
-- Docker Desktop (for PostgreSQL 16 with pgvector)
-- Google Gemini API Key
+* Python 3.11+
+* Node.js 20+
+* Docker Desktop (for local PostgreSQL 16 + `pgvector`)
+* API keys for **Groq** and/or **Google Gemini**
 
-### 1. Database Setup
-Start the PostgreSQL container with pgvector:
+### 1. Start PostgreSQL + pgvector
 ```bash
 docker compose up -d
 ```
-*PostgreSQL runs on port `5433` (`investment_advisor` database).*
+Local PostgreSQL runs on port `5433` (`investment_advisor` database).
 
-### 2. Virtual Environment & Dependencies
+### 2. Configure & Start Backend
 ```bash
 cd backend
 python -m venv .venv
-.\.venv\Scripts\activate  # Windows (or source .venv/bin/activate on Linux/macOS)
+.\.venv\Scripts\activate      # Windows (or: source .venv/bin/activate)
 pip install -r requirements.txt
 ```
 
-### 3. Environment Configuration
-Create `backend/.env` (or copy from `.env.example`):
+Create `backend/.env`:
 ```ini
 DATABASE_URL=postgresql+psycopg://investment_user:investment_password@localhost:5433/investment_advisor
-GEMINI_API_KEY=your_gemini_api_key_here
-SECRET_KEY=supersecretjwtkey_min_32_characters_long_for_security
-ALGORITHM=HS256
-ACCESS_TOKEN_EXPIRE_MINUTES=60
-ENVIRONMENT=development
+JWT_SECRET_KEY=replace-with-a-strong-random-secret-key
+GROQ_API_KEY=your_groq_api_key
+GEMINI_API_KEY=your_gemini_api_key
+LLM_PROVIDER=groq
+APP_ENV=development
 ```
 
-### 4. Database Migrations
-Apply all Alembic database migrations up to head:
+Run Alembic migrations and start FastAPI:
 ```bash
 alembic upgrade head
-```
-
-### 5. Start the Development Server
-```bash
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
-Navigate to `http://localhost:8000/docs` to test endpoints via Swagger UI.
+
+### 3. Configure & Start Frontend
+```bash
+cd frontend
+npm install
+```
+
+Create `frontend/.env.local` pointing to your backend:
+```ini
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+Run the Next.js development server:
+```bash
+npm run dev
+```
+Open `http://localhost:3000`.
 
 ---
 
-## Test Suite & Quality Metrics
+## Running Tests
 
-The test suite covers unit, integration, edge cases, and end-to-end user journeys:
+Run the backend automated test suite (`pytest.ini` discovers all `backend/test_*.py` suites):
 ```bash
 pytest backend -c backend/pytest.ini -v
 ```
 
-### Test Coverage Summary (167 Passing Tests)
-| Test Category | Test File | Test Count | Status |
-| :--- | :--- | :---: | :---: |
-| **End-to-End User Journeys** | `test_end_to_end_integration.py` | 6 | **PASSED** |
-| **AI Advisor Orchestration & Grounding** | `test_advisor_orchestration.py`, `test_advisor_prompt.py`, `test_advisor_output_validation.py` | 27 | **PASSED** |
-| **Financial Calculations & Context** | `test_financial_calculation.py`, `test_financial_context.py`, `test_financial_claim_validation.py` | 24 | **PASSED** |
-| **Document Processing & Hybrid RAG** | `test_document_processing.py`, `test_hybrid_retrieval.py`, `test_reranking.py` | 38 | **PASSED** |
-| **Scenario Simulator & Projections** | `test_scenario_simulator.py` | 13 | **PASSED** |
-| **Investment Comparison & History Diff** | `test_investment_comparison.py`, `test_analysis_history.py`, `test_analysis_diff.py` | 24 | **PASSED** |
-| **LangGraph Research Agent** | `test_research_agent.py` | 12 | **PASSED** |
-| **AI Evaluation Framework & Benchmarking** | `test_ai_evaluation.py` | 11 | **PASSED** |
-| **Backend Hardening & Error Resilience** | `test_backend_hardening.py` | 12 | **PASSED** |
-| **Total Test Suite** | **All Modules** | **167** | **100% PASSED** |
+Run frontend production build verification:
+```bash
+npm --prefix frontend run build
+```
 
 ---
 
-## Demonstration & Viva Script (Step-by-Step)
+## Demo & Viva Walkthrough
 
-Follow this 5-stage workflow for project presentations and technical vivas:
-
-### Stage 1: Investor Onboarding & Deterministic Metrics
-1. **Register & Authenticate**: Call `POST /auth/register` and `POST /auth/login`. Obtain the Bearer token.
-2. **Setup Financial Profile**: Call `PUT /profile/me` with `monthly_income=100000`, `monthly_expenses=60000`, `savings=200000`.
-3. **Submit Risk Assessment**: Call `POST /risk-assessments` with score inputs; system deterministically classifies the investor as `moderate`.
-4. **Inspect Context**: Call `GET /financial-analysis/me`. Highlight that `monthly_surplus=40000.00` and `savings_rate_percent=40.00` were computed via `Decimal` without LLM involvement.
-
-### Stage 2: Document Ingestion & Hybrid RAG
-1. **Upload Document**: Upload a PDF investment portfolio via `POST /documents/upload`.
-2. **Execute Indexing**: Call `POST /documents/{id}/index`. Inspect the log output showing 768-dim embeddings generated and stored into `document_chunks` with HNSW vector and GIN tsvector indexes.
-3. **Execute Hybrid Query**: Call `POST /search/hybrid` with question *"What is my asset allocation?"*. Show RRF fusion combining dense vector cosine similarity and sparse keyword ranks.
-
-### Stage 3: Grounded Advisor Analysis & Guardrail Ledger
-1. **Run Analysis**: Call `POST /advisor/analyze` with *"How should I allocate my ₹40,000 monthly surplus?"*.
-2. **Inspect Guardrail Enforcement**:
-   - Point out `financial_claims` ledger in the response verifying that the claimed ₹40,000 matches context `metrics.monthly_surplus`.
-   - Point out `evidence` references linking back to verified database chunk IDs.
-   - Point out the mandatory statutory disclaimer appended to the output.
-
-### Stage 4: Financial Scenario Simulation & What-If Trajectories
-1. **Simulate Step-Up**: Call `POST /scenarios/simulate` with `delta_monthly_investment=5000` over a 5-year horizon.
-2. **Compare Trajectories**: Show the baseline corpus vs hypothetical corpus year-by-year compounding table and the objective trade-off explanation.
-
-### Stage 5: LangGraph Autonomous Research Agent
-1. **Run Market Inquiry**: Call `POST /advisor/research` with *"What are the tax implications of Sovereign Gold Bonds vs Physical Gold?"*.
-2. **Demonstrate Agentic Flow**: Explain how the LangGraph state machine iterated across specialized tools to verify RBI guidelines and Section 80C exemptions without hallucination.
+1. **Investor Onboarding & Deterministic Math:** Register/sign in, fill out your profile on `/profile` (income, expenses, savings, goals, risk questionnaire), and view live `Decimal`-calculated surplus, savings rate, and goal shortfalls on `/dashboard`.
+2. **Document Upload & Hybrid RAG:** Upload a sample PDF from `demo_documents/` on `/documents`, extract and index its chunks into Neon `pgvector`, and ask grounded questions citing exact document chunks.
+3. **AI Consultation & Audit Trail:** Ask the AI Advisor on `/dashboard`, then inspect `/why-this-plan` to show the numerical claim ledger and SEBI compliance checks that block hallucinations.
+4. **Comparison, Scenarios & Research:** Compare FD vs. Nifty 50 Index Fund vs. PPF on `/compare`, test a SIP increase on `/scenarios`, run a tax/regulatory query via the LangGraph agent on `/research`, and compare snapshots over time on `/history`.
 
 ---
 
 ## License
 
-This project is developed under the educational and open-source MIT License. Designed for academic and production portfolio evaluation.
-
+Developed under the MIT License for educational, portfolio, and production-architecture evaluation.
