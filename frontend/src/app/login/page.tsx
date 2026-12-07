@@ -15,8 +15,9 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    // Aggressive early pre-warming of backend while user is on login screen
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://ai-investment-advisor-api.onrender.com";
+    const apiUrl =
+      process.env.NEXT_PUBLIC_API_URL ||
+      "https://ai-investment-advisor-api.onrender.com";
     fetch(`${apiUrl}/health`, { mode: "cors" }).catch(() => {});
   }, []);
 
@@ -29,7 +30,8 @@ export default function LoginPage() {
       await login(email, password);
     } catch (err: any) {
       setError(
-        err.message || "Failed to sign in. Please verify your email and password."
+        err.message ||
+          "Failed to sign in. Please verify your email and password."
       );
     } finally {
       setIsLoading(false);
@@ -37,75 +39,70 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#090a0f] text-[#f8fafc] relative overflow-hidden">
-      {/* Dynamic Ambient Refraction Light Orbs (Shines directly through the frosted glass) */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-gradient-to-tr from-emerald-600/25 via-emerald-400/20 to-teal-400/15 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/3 w-[350px] h-[350px] bg-emerald-500/15 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-20 right-1/4 w-[400px] h-[400px] bg-teal-500/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute inset-0 dark-grid opacity-25 pointer-events-none" />
-
+    <div className="min-h-screen flex flex-col bg-[#141415] text-[#ededed]">
       <Navbar />
 
-      <main className="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-20 md:py-28 relative z-10">
-        <div className="w-full max-w-xl animate-popup relative">
-          {/* Subtle Glow Ring Behind Floating Glass Object */}
-          <div className="absolute -inset-1 rounded-[36px] bg-gradient-to-r from-emerald-500/30 via-transparent to-teal-500/30 blur-xl opacity-75 pointer-events-none" />
-
-          {/* Authentic Glass Morphism Object */}
-          <div className="relative rounded-[32px] p-8 sm:p-12 glass-panel transition-all duration-300">
-            {/* Top Glowing Header */}
-            <div className="text-center mb-8">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 text-emerald-400 mb-4 shadow-[0_0_25px_rgba(16,185,129,0.35)] backdrop-blur-md">
-                <Lock className="w-8 h-8" />
+      <main className="flex-1 flex items-center justify-center px-4 sm:px-8 py-16">
+        <div className="w-full max-w-md animate-enter">
+          <div className="rounded-2xl bg-[#19191b] border border-[rgba(237,237,237,0.08)] p-6 sm:p-8">
+            <div className="mb-6">
+              <div className="inline-flex items-center gap-2 text-xs text-[#a1a1a6] mb-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4cc38a]" />
+                <span>Investor workspace</span>
+                <span className="font-mono text-[11px] text-[#85858b]">JWT</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-white font-display tracking-tight drop-shadow-sm">
-                Welcome Back
+              <h1 className="text-2xl font-medium text-[#ededed] tracking-tight">
+                Sign in
               </h1>
-              <p className="text-sm text-zinc-300 mt-2">
-                Sign in to your private AI Investment Advisor portfolio
+              <p className="text-sm text-[#a1a1a6] mt-1">
+                Access your wealth baseline, documents, and audit history
               </p>
             </div>
 
             {error && (
-              <div className="mb-6 p-4 rounded-2xl bg-rose-950/50 backdrop-blur-md border border-rose-500/40 text-rose-300 flex items-start gap-3 text-sm shadow-[0_0_20px_rgba(244,63,94,0.2)]">
-                <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5 text-rose-400" />
-                <div className="flex-1 font-medium">{error}</div>
+              <div className="mb-5 p-3.5 rounded-lg bg-[#e5484d]/10 border border-[#e5484d]/25 text-[#e5484d] flex items-start gap-2.5 text-xs">
+                <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" strokeWidth={1.5} />
+                <div className="flex-1">{error}</div>
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
-                  Email Address
+                <label className="block text-xs font-medium text-[#a1a1a6] mb-1.5">
+                  Email address
                 </label>
                 <div className="relative">
-                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400" />
+                  <Mail
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#85858b]"
+                    strokeWidth={1.5}
+                  />
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="investor@example.com"
-                    className="w-full pl-12 pr-4 py-3.5 rounded-xl glass-input text-sm outline-none placeholder-zinc-500"
+                    placeholder="name@company.com"
+                    className="w-full h-10 pl-9 pr-3.5 ledger-input text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
-                    Password
-                  </label>
-                </div>
+                <label className="block text-xs font-medium text-[#a1a1a6] mb-1.5">
+                  Password
+                </label>
                 <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400" />
+                  <Lock
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#85858b]"
+                    strokeWidth={1.5}
+                  />
                   <input
                     type="password"
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••"
-                    className="w-full pl-12 pr-4 py-3.5 rounded-xl glass-input text-sm outline-none placeholder-zinc-500"
+                    placeholder="Enter password"
+                    className="w-full h-10 pl-9 pr-3.5 ledger-input text-sm"
                   />
                 </div>
               </div>
@@ -113,38 +110,37 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-4 px-6 rounded-xl btn-emerald text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 mt-3"
+                className="w-full h-10 btn-primary text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 mt-2"
               >
                 {isLoading ? (
-                  <div className="flex items-center gap-2">
-                    <span className="w-4 h-4 rounded-full border-2 border-zinc-950 border-t-transparent animate-spin"></span>
-                    <span>Verifying Credentials...</span>
-                  </div>
+                  <span className="flex items-center gap-2">
+                    <span className="w-4 h-4 rounded-full border-2 border-[#141415]/40 border-t-[#141415] animate-spin" />
+                    <span>Verifying credentials...</span>
+                  </span>
                 ) : (
                   <>
-                    <span>Sign In to Private Dashboard</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <span>Sign in to dashboard</span>
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                   </>
                 )}
               </button>
             </form>
 
-            <div className="mt-8 pt-6 border-t border-white/10 text-center">
-              <p className="text-sm text-zinc-300">
-                Don't have an account yet?{" "}
+            <div className="mt-6 pt-5 border-t border-[rgba(237,237,237,0.08)] text-center">
+              <p className="text-xs text-[#a1a1a6]">
+                Need an account?{" "}
                 <Link
                   href="/register"
-                  className="font-semibold text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-colors"
+                  className="font-medium text-[#ededed] hover:text-[#4cc38a] underline underline-offset-4 transition-colors"
                 >
-                  Create one now
+                  Create one
                 </Link>
               </p>
             </div>
 
-            {/* Institutional Security Badge */}
-            <div className="mt-6 flex items-center justify-center gap-2 text-xs text-zinc-300 bg-black/40 backdrop-blur-md border border-white/10 py-2.5 px-4 rounded-xl shadow-inner">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>256-Bit Argon2id Encrypted • Tenant-Isolated Data</span>
+            <div className="mt-5 flex items-center justify-center gap-2 text-xs text-[#85858b] bg-[#141415] border border-[rgba(237,237,237,0.06)] py-2 px-3 rounded-lg">
+              <ShieldCheck className="w-4 h-4 text-[#4cc38a]" strokeWidth={1.5} />
+              <span>Tenant-isolated data · bcrypt &amp; JWT</span>
             </div>
           </div>
         </div>

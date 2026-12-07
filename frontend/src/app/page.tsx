@@ -2,318 +2,302 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HeroWealthShowcase3D from "@/components/HeroWealthShowcase3D";
 import AuthModal from "@/components/AuthModal";
-import TiltCard from "@/components/TiltCard";
 import { useAuth } from "@/context/AuthContext";
-import { SpotlightCard, Particles, CountUp, DecryptedText } from "@/components/reactbits";
+import {
+  ArrowRight,
+  LayoutDashboard,
+  SlidersHorizontal,
+  FileText,
+  Scale,
+  TrendingUp,
+  Search,
+  ShieldCheck,
+  History,
+  Lock,
+  CheckCircle2,
+} from "lucide-react";
+
+type TabId = "overview" | "rag" | "simulator" | "guardrails";
+
+const ARCHITECTURE_TABS: Array<{
+  id: TabId;
+  label: string;
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+}> = [
+  { id: "overview", label: "Wealth overview", icon: LayoutDashboard },
+  { id: "rag", label: "Document RAG", icon: FileText },
+  { id: "simulator", label: "Scenario simulator", icon: SlidersHorizontal },
+  { id: "guardrails", label: "Safety audits", icon: ShieldCheck },
+];
+
+const MODULE_CATALOG = [
+  {
+    title: "Personal wealth overview",
+    path: "/dashboard",
+    icon: LayoutDashboard,
+    desc: "Net worth tracking, monthly surplus, emergency buffer coverage, and goal shortfall checks.",
+    tag: "DASHBOARD",
+  },
+  {
+    title: "Profile & risk calibration",
+    path: "/profile",
+    icon: SlidersHorizontal,
+    desc: "Maintain income, living costs, financial goals, and a 5-part SEBI risk tolerance score.",
+    tag: "BASELINE",
+  },
+  {
+    title: "Document library (Hybrid RAG)",
+    path: "/documents",
+    icon: FileText,
+    desc: "Upload PDF statements, generate 768-dim pgvector embeddings, and run grounded Q&A.",
+    tag: "PGVECTOR",
+  },
+  {
+    title: "Asset comparator",
+    path: "/compare",
+    icon: Scale,
+    desc: "Side-by-side matrix comparing Bank FD, Nifty 50 Index Funds, PPF, and Sovereign Gold Bonds.",
+    tag: "MATRIX",
+  },
+  {
+    title: "Safety audit trail",
+    path: "/why-this-plan",
+    icon: ShieldCheck,
+    desc: "Verify every currency figure and percentage against the database numerical claim ledger.",
+    tag: "AUDIT",
+  },
+  {
+    title: "Scenario simulator",
+    path: "/scenarios",
+    icon: TrendingUp,
+    desc: "Model step-up SIP changes and lump-sum deposits across 1 to 30 year compounding horizons.",
+    tag: "SIMULATE",
+  },
+  {
+    title: "Research agent",
+    path: "/research",
+    icon: Search,
+    desc: "Multi-step LangGraph research synthesis with cited document chunks and statutory risk factors.",
+    tag: "LANGGRAPH",
+  },
+  {
+    title: "Analysis history & diff",
+    path: "/history",
+    icon: History,
+    desc: "Compare two point-in-time snapshots to inspect metric deltas and superseded advice.",
+    tag: "MEMORY",
+  },
+  {
+    title: "Tenant-isolated authentication",
+    path: "/login",
+    icon: Lock,
+    desc: "Signed JWT authentication with per-user database scoping across profiles, documents, and logs.",
+    tag: "AUTH",
+  },
+];
 
 export default function HomePage() {
+  const router = useRouter();
   const { user } = useAuth();
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "register">("register");
-  const [activeTab, setActiveTab] = useState<"overview" | "rag" | "simulator" | "guardrails">("overview");
+  const [activeTab, setActiveTab] = useState<TabId>("overview");
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#090a0f] text-[#f8fafc] relative overflow-hidden">
-      {/* Global Background Ambient Glows */}
-      <div className="absolute top-20 left-1/4 w-[700px] h-[700px] bg-emerald-500/8 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute top-1/2 right-10 w-[500px] h-[500px] bg-emerald-500/5 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-40 left-10 w-[600px] h-[600px] bg-emerald-500/6 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute inset-0 dark-grid opacity-30 pointer-events-none" />
-
+    <div className="flex flex-col min-h-screen bg-[#141415] text-[#ededed]">
       <Navbar />
 
-      <main className="flex-1 pt-20 relative z-10">
-        {/* HERO SECTION WITH 3D CANVAS */}
-        <section className="relative overflow-hidden pt-10 sm:pt-14 pb-16 sm:pb-24 px-4 sm:px-8 lg:px-12 2xl:px-16 max-w-[1600px] mx-auto w-full">
-          {/* React Bits Interactive 3D Particle Constellation */}
-          <Particles
-            particleCount={42}
-            speed={0.4}
-            particleColor="rgba(16, 185, 129, 0.35)"
-            lineColor="rgba(16, 185, 129, 0.12)"
-          />
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center relative z-10">
-            {/* Left Content */}
-            <div className="lg:col-span-7 xl:col-span-7 flex flex-col gap-6 z-10">
-              <div className="inline-flex items-center gap-2.5 self-start px-3.5 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 font-semibold text-xs tracking-wide shadow-[0_0_15px_rgba(16,185,129,0.2)]">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <DecryptedText
-                  text="ENTERPRISE WEALTH INTELLIGENCE • SEC & SEBI GROUNDED"
-                  speed={35}
-                  maxIterations={12}
-                  className="font-semibold text-xs tracking-wide"
-                  encryptedClassName="text-emerald-400 font-mono text-xs"
-                />
+      <main className="flex-1">
+        {/* HERO SECTION */}
+        <section className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 pt-12 pb-20 lg:pt-20 lg:pb-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Left Copy & Actions */}
+            <div className="lg:col-span-6 flex flex-col gap-6">
+              <div className="inline-flex items-center gap-2.5 self-start px-3 py-1 rounded-md bg-[#19191b] border border-[rgba(237,237,237,0.08)] text-xs text-[#a1a1a6]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4cc38a]" />
+                <span>SEBI &amp; SEC disclosure grounding</span>
+                <span className="font-mono text-[11px] text-[#85858b] pl-2 border-l border-[rgba(237,237,237,0.08)]">
+                  DECIMAL-EXACT
+                </span>
               </div>
 
-              <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl xl:text-7xl text-white tracking-tight leading-[1.08]">
-                Private Wealth Clarity. <br />
-                <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-200 bg-clip-text text-transparent">
-                  Zero Hallucinations.
-                </span>
+              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-medium text-[#ededed] tracking-[-0.03em] leading-[1.05]">
+                Wealth planning grounded in deterministic math
               </h1>
 
-              <p className="text-base sm:text-lg lg:text-xl text-zinc-400 max-w-3xl leading-relaxed">
-                The first autonomous investment advisor backed by deterministic
-                Python Decimal math, pgvector hybrid search, and multi-layer regulatory
-                guardrails. Every financial recommendation is citation-grounded
-                and mathematically verified.
+              <p className="text-base sm:text-lg text-[#a1a1a6] max-w-[36rem] leading-7">
+                Calculate monthly surplus, index financial PDFs with pgvector, and verify every AI recommendation against Python Decimal metrics and regulatory guardrails.
               </p>
 
-              {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              {/* Actions: one primary, one secondary */}
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 {user ? (
                   <>
                     <Link
                       href="/dashboard"
-                      className="px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-zinc-950 font-bold text-sm shadow-[0_0_25px_rgba(16,185,129,0.35)] hover:shadow-[0_0_40px_rgba(16,185,129,0.55)] hover:-translate-y-1 hover:scale-105 transition-all flex items-center gap-2.5"
+                      className="btn-primary h-11 px-5 text-sm inline-flex items-center gap-2"
                     >
-                      <span className="material-symbols-outlined text-[20px]">
-                        dashboard
-                      </span>
-                      <span>Go to My Dashboard</span>
+                      <span>Open dashboard</span>
+                      <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                     </Link>
-
                     <Link
                       href="/scenarios"
-                      className="px-7 py-4 rounded-2xl bg-zinc-900/90 hover:bg-zinc-800 text-white font-semibold text-sm border border-white/10 hover:border-emerald-500/40 shadow-lg hover:-translate-y-1 hover:scale-105 transition-all flex items-center gap-2"
+                      className="btn-secondary h-11 px-5 text-sm inline-flex items-center gap-2"
                     >
-                      <span className="material-symbols-outlined text-[20px] text-emerald-400">
-                        tune
-                      </span>
-                      <span>Simulate Scenarios</span>
+                      <span>Simulate scenarios</span>
                     </Link>
                   </>
                 ) : (
                   <>
                     <button
+                      type="button"
                       onClick={() => {
                         setAuthMode("register");
                         setIsAuthOpen(true);
                       }}
-                      className="px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-zinc-950 font-bold text-sm shadow-[0_0_25px_rgba(16,185,129,0.35)] hover:shadow-[0_0_40px_rgba(16,185,129,0.55)] hover:-translate-y-1 hover:scale-105 transition-all flex items-center gap-2.5 cursor-pointer"
+                      className="btn-primary h-11 px-5 text-sm inline-flex items-center gap-2 cursor-pointer"
                     >
-                      <span className="material-symbols-outlined text-[20px]">
-                        rocket_launch
-                      </span>
-                      <span>Get Started Free</span>
+                      <span>Create free account</span>
+                      <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                     </button>
-
                     <Link
                       href="/login"
-                      className="px-7 py-4 rounded-2xl bg-zinc-900/90 hover:bg-zinc-800 text-white font-semibold text-sm border border-white/10 hover:border-emerald-500/40 shadow-lg hover:-translate-y-1 hover:scale-105 transition-all flex items-center gap-2"
+                      className="btn-secondary h-11 px-5 text-sm inline-flex items-center"
                     >
-                      <span className="material-symbols-outlined text-[20px] text-emerald-400">
-                        lock
-                      </span>
-                      <span>Sign In to Advisor</span>
+                      Sign in
                     </Link>
                   </>
                 )}
               </div>
 
-              {/* Key Platform Accreditations - 3D Pop-up Tilt Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-                <TiltCard maxTilt={10}>
-                  <SpotlightCard
-                    className="h-full border border-white/10 bg-zinc-900/60 backdrop-blur-xl hover:border-emerald-500/50 shadow-lg"
-                    spotlightColor="rgba(16, 185, 129, 0.15)"
-                    borderColor="rgba(16, 185, 129, 0.45)"
-                  >
-                    <div className="p-5 rounded-2xl h-full flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center gap-1.5 text-emerald-400 mb-1.5">
-                          <span className="material-symbols-outlined text-[18px]">verified</span>
-                          <span className="text-[10px] font-bold uppercase tracking-wider">Grounding</span>
-                        </div>
-                        <div className="font-display font-extrabold text-3xl text-white">
-                          <CountUp to={100} suffix="%" duration={1.8} />
-                        </div>
-                        <div className="text-xs text-zinc-300 font-semibold mt-1">
-                          Claim Ledger Grounding
-                        </div>
-                      </div>
-                      <div className="text-[11px] text-zinc-400 mt-2 leading-snug">
-                        Every currency &amp; % cross-referenced against facts
-                      </div>
-                    </div>
-                  </SpotlightCard>
-                </TiltCard>
-
-                <TiltCard maxTilt={10}>
-                  <SpotlightCard
-                    className="h-full border border-white/10 bg-zinc-900/60 backdrop-blur-xl hover:border-emerald-500/50 shadow-lg"
-                    spotlightColor="rgba(16, 185, 129, 0.15)"
-                    borderColor="rgba(16, 185, 129, 0.45)"
-                  >
-                    <div className="p-5 rounded-2xl h-full flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center gap-1.5 text-teal-400 mb-1.5">
-                          <span className="material-symbols-outlined text-[18px]">hub</span>
-                          <span className="text-[10px] font-bold uppercase tracking-wider">Hybrid RAG</span>
-                        </div>
-                        <div className="font-display font-extrabold text-3xl text-emerald-400">
-                          <CountUp to={768} suffix="-dim" duration={2.2} />
-                        </div>
-                        <div className="text-xs text-zinc-300 font-semibold mt-1">
-                          HNSW Vector Embeddings
-                        </div>
-                      </div>
-                      <div className="text-[11px] text-zinc-400 mt-2 leading-snug">
-                        SEC 10-K &amp; statement ingestion in pgvector
-                      </div>
-                    </div>
-                  </SpotlightCard>
-                </TiltCard>
-
-                <TiltCard maxTilt={10}>
-                  <SpotlightCard
-                    className="h-full border border-white/10 bg-zinc-900/60 backdrop-blur-xl hover:border-emerald-500/50 shadow-lg"
-                    spotlightColor="rgba(16, 185, 129, 0.15)"
-                    borderColor="rgba(16, 185, 129, 0.45)"
-                  >
-                    <div className="p-5 rounded-2xl h-full flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center gap-1.5 text-emerald-400 mb-1.5">
-                          <span className="material-symbols-outlined text-[18px]">calculate</span>
-                          <span className="text-[10px] font-bold uppercase tracking-wider">Exact Math</span>
-                        </div>
-                        <div className="font-display font-extrabold text-3xl text-white">
-                          Python Decimal
-                        </div>
-                        <div className="text-xs text-zinc-300 font-semibold mt-1">
-                          Exact Financial Math
-                        </div>
-                      </div>
-                      <div className="text-[11px] text-zinc-400 mt-2 leading-snug">
-                        Zero floating point drift or LLM hallucination
-                      </div>
-                    </div>
-                  </SpotlightCard>
-                </TiltCard>
-              </div>
-
-              {/* Live Institutional Signal Ribbon */}
-              <div className="p-4 rounded-2xl bg-zinc-900/80 border border-emerald-500/25 flex items-center justify-between text-xs text-zinc-300 shadow-[0_0_20px_rgba(0,0,0,0.6)]">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span className="font-bold text-white">Deterministic Guardrails:</span>
-                  <span className="hidden sm:inline text-zinc-400">SEBI Risk Score • Compound Interest Engine • Tenant Isolation</span>
+              {/* Grounding Ledger Strip */}
+              <div className="grid grid-cols-3 gap-4 pt-6 mt-2 border-t border-[rgba(237,237,237,0.08)]">
+                <div>
+                  <div className="text-xl sm:text-2xl font-medium text-[#ededed] tabular-nums">
+                    100%
+                  </div>
+                  <div className="text-xs text-[#85858b] mt-1">
+                    Claim ledger checks
+                  </div>
                 </div>
-                <span className="font-mono text-[11px] text-emerald-400 font-bold bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/30">
-                  SHA-256 Verified
-                </span>
+                <div className="border-l border-[rgba(237,237,237,0.08)] pl-4">
+                  <div className="text-xl sm:text-2xl font-medium text-[#ededed] tabular-nums">
+                    768-dim
+                  </div>
+                  <div className="text-xs text-[#85858b] mt-1">
+                    HNSW pgvector index
+                  </div>
+                </div>
+                <div className="border-l border-[rgba(237,237,237,0.08)] pl-4">
+                  <div className="text-xl sm:text-2xl font-medium text-[#ededed]">
+                    Decimal
+                  </div>
+                  <div className="text-xs text-[#85858b] mt-1">
+                    Exact financial math
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Right Column: INTERACTIVE 3D WEALTH SHOWCASE COMPONENT */}
-            <div className="lg:col-span-5 xl:col-span-5 flex items-center justify-center relative w-full">
-              <TiltCard maxTilt={6}>
-                <HeroWealthShowcase3D />
-              </TiltCard>
+            {/* Right: Interactive Ledger Visual */}
+            <div className="lg:col-span-6">
+              <HeroWealthShowcase3D />
             </div>
           </div>
         </section>
 
-        {/* INTERACTIVE CAPABILITY TABS */}
-        <section className="py-20 px-4 sm:px-8 lg:px-12 2xl:px-16 bg-[#0c0d13] border-y border-white/10 relative overflow-hidden">
-          {/* Ambient Refraction Glow Orb behind Bento section */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-emerald-500/15 rounded-full blur-[140px] pointer-events-none" />
+        {/* ARCHITECTURE TABS */}
+        <section
+          id="architecture"
+          className="py-20 px-4 sm:px-8 bg-[#0f0f10] border-y border-[rgba(237,237,237,0.08)]"
+        >
+          <div className="max-w-[1440px] mx-auto space-y-10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-medium text-[#ededed] tracking-[-0.02em]">
+                  Four engines behind every plan
+                </h2>
+                <p className="text-sm text-[#a1a1a6] mt-2 max-w-xl">
+                  Inspect how balance sheet calculations, vector document retrieval, compounding simulations, and claim audits fit together.
+                </p>
+              </div>
 
-          <div className="max-w-[1600px] mx-auto flex flex-col gap-12 relative z-10">
-            <div className="flex flex-col items-center text-center max-w-2xl mx-auto">
-              <span className="px-3.5 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 text-xs font-semibold mb-3 shadow-[0_0_12px_rgba(16,185,129,0.2)]">
-                COMPLETE PLATFORM ARCHITECTURE
-              </span>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
-                Built for Precision, Backed by Code
-              </h2>
-              <p className="text-sm text-zinc-400 mt-2.5">
-                Toggle through the four core pillars that power our verified AI
-                Investment Advisor engine.
-              </p>
-            </div>
-
-            {/* Navigation Tabs */}
-            <div className="flex justify-center">
-              <div className="inline-flex p-1.5 rounded-2xl bg-black/40 backdrop-blur-md border border-white/10 shadow-xl">
-                {[
-                  { id: "overview", label: "Wealth Overview", icon: "wallet" },
-                  { id: "rag", label: "Document RAG", icon: "menu_book" },
-                  { id: "simulator", label: "Scenario Simulator", icon: "tune" },
-                  { id: "guardrails", label: "Safety Audits", icon: "verified" },
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id as typeof activeTab)}
-                    className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                      activeTab === tab.id
-                        ? "bg-emerald-500 text-zinc-950 font-bold shadow-[0_0_15px_rgba(16,185,129,0.4)] scale-[1.02]"
-                        : "text-zinc-400 hover:text-white hover:bg-white/5"
-                    }`}
-                  >
-                    <span className="material-symbols-outlined text-[17px]">
-                      {tab.icon}
-                    </span>
-                    <span>{tab.label}</span>
-                  </button>
-                ))}
+              {/* Segmented Tab Bar */}
+              <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-[#19191b] border border-[rgba(237,237,237,0.08)] self-start">
+                {ARCHITECTURE_TABS.map((tab) => {
+                  const Icon = tab.icon;
+                  const active = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`h-9 px-3.5 rounded-lg text-xs font-medium inline-flex items-center gap-2 transition-colors duration-150 cursor-pointer ${
+                        active
+                          ? "bg-[#232325] text-[#ededed] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                          : "text-[#85858b] hover:text-[#ededed]"
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" strokeWidth={1.5} />
+                      <span>{tab.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Interactive Preview Bento Card (Authentic Glassmorphism Object) */}
-            <div className="rounded-[32px] glass-panel p-6 lg:p-12">
+            {/* Active Tab Panel */}
+            <div className="rounded-2xl bg-[#19191b] border border-[rgba(237,237,237,0.08)] p-6 sm:p-8">
               {activeTab === "overview" && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-                  <div className="md:col-span-1 space-y-4">
-                    <span className="px-3 py-1 rounded-md bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 font-semibold text-xs">
-                      Deterministic Metric Engine
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                  <div className="lg:col-span-5 space-y-4">
+                    <span className="font-mono text-xs text-[#4cc38a]">
+                      01 / Cash flow engine
                     </span>
-                    <h3 className="font-display font-extrabold text-2xl text-white">
-                      Live Portfolio Health &amp; Surplus Gauges
+                    <h3 className="text-xl sm:text-2xl font-medium text-[#ededed]">
+                      Portfolio health and monthly surplus
                     </h3>
-                    <p className="text-sm text-zinc-400 leading-relaxed">
-                      Income minus fixed expenses computes your exact monthly
-                      surplus and savings rate with Python Decimal precision. No
-                      LLM guesswork.
+                    <p className="text-sm text-[#a1a1a6] leading-relaxed">
+                      Monthly income minus fixed living expenses computes your exact investable surplus, savings rate, and emergency runway using Python Decimal arithmetic.
                     </p>
                     <Link
                       href="/dashboard"
-                      className="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 hover:text-emerald-300 group"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#ededed] hover:text-[#4cc38a] transition-colors"
                     >
-                      <span>Open Live Dashboard</span>
-                      <span className="group-hover:translate-x-1 transition-transform">→</span>
+                      <span>Open wealth overview</span>
+                      <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                     </Link>
                   </div>
-                  <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div className="bg-zinc-950/80 p-6 rounded-2xl border border-zinc-800 shadow-lg hover:border-emerald-500/40 transition-all">
-                      <div className="text-xs text-zinc-400 font-semibold uppercase tracking-wider">
-                        Monthly Cash Surplus
+
+                  <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="rounded-xl bg-[#141415] border border-[rgba(237,237,237,0.08)] p-5">
+                      <div className="flex items-center justify-between text-xs text-[#85858b]">
+                        <span>Monthly cash surplus</span>
+                        <span className="font-mono text-[11px]">SURPLUS</span>
                       </div>
-                      <div className="text-3xl font-extrabold font-mono text-white mt-1.5">
-                        ₹40,000.00
+                      <div className="text-2xl font-medium font-mono text-[#ededed] tabular-nums mt-2">
+                        ₹40,000
                       </div>
-                      <div className="text-xs text-emerald-400 font-semibold mt-3 flex items-center gap-1.5">
-                        <span className="material-symbols-outlined text-[16px]">
-                          trending_up
-                        </span>
-                        40.0% Savings Rate
+                      <div className="text-xs text-[#4cc38a] mt-2 tabular-nums">
+                        40.0% savings rate on ₹1,00,000 income
                       </div>
                     </div>
-                    <div className="bg-zinc-950/80 p-6 rounded-2xl border border-zinc-800 shadow-lg hover:border-emerald-500/40 transition-all">
-                      <div className="text-xs text-zinc-400 font-semibold uppercase tracking-wider">
-                        Emergency Fund Runway
+
+                    <div className="rounded-xl bg-[#141415] border border-[rgba(237,237,237,0.08)] p-5">
+                      <div className="flex items-center justify-between text-xs text-[#85858b]">
+                        <span>Emergency fund runway</span>
+                        <span className="font-mono text-[11px]">BUFFER</span>
                       </div>
-                      <div className="text-3xl font-extrabold font-mono text-white mt-1.5">
-                        5.0 Months
+                      <div className="text-2xl font-medium font-mono text-[#ededed] tabular-nums mt-2">
+                        5.0 months
                       </div>
-                      <div className="text-xs text-zinc-400 mt-3">
-                        Target: 6.0 Months Buffer
+                      <div className="text-xs text-[#a1a1a6] mt-2 tabular-nums">
+                        Target benchmark: 6.0 months expenses
                       </div>
                     </div>
                   </div>
@@ -321,141 +305,125 @@ export default function HomePage() {
               )}
 
               {activeTab === "rag" && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-                  <div className="md:col-span-1 space-y-4">
-                    <span className="px-3 py-1 rounded-md bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 font-semibold text-xs">
-                      Hybrid Vector + BM25 RAG
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                  <div className="lg:col-span-5 space-y-4">
+                    <span className="font-mono text-xs text-[#4cc38a]">
+                      02 / Hybrid pgvector + BM25
                     </span>
-                    <h3 className="font-display font-extrabold text-2xl text-white">
-                      Deep Financial PDF Statement Ingestion
+                    <h3 className="text-xl sm:text-2xl font-medium text-[#ededed]">
+                      Financial PDF ingestion and citation retrieval
                     </h3>
-                    <p className="text-sm text-zinc-400 leading-relaxed">
-                      Drop annual reports (10-Ks) or mutual fund statements.
-                      Chunks are embedded into 768-dim vectors in pgvector and
-                      contextually reranked with Reciprocal Rank Fusion.
+                    <p className="text-sm text-[#a1a1a6] leading-relaxed">
+                      Upload fund factsheets, 10-Ks, or account statements. Text is chunked into 768-dimensional vectors in pgvector and reranked with Reciprocal Rank Fusion.
                     </p>
                     <Link
                       href="/documents"
-                      className="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 hover:text-emerald-300 group"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#ededed] hover:text-[#4cc38a] transition-colors"
                     >
-                      <span>Open Document Library</span>
-                      <span className="group-hover:translate-x-1 transition-transform">→</span>
+                      <span>Open document library</span>
+                      <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                     </Link>
                   </div>
-                  <div className="md:col-span-2 bg-zinc-950/80 p-6 rounded-2xl border border-zinc-800 shadow-lg space-y-4">
-                    <div className="flex items-center justify-between border-b border-zinc-800 pb-3.5">
+
+                  <div className="lg:col-span-7 rounded-xl bg-[#141415] border border-[rgba(237,237,237,0.08)] p-5 space-y-4">
+                    <div className="flex items-center justify-between border-b border-[rgba(237,237,237,0.08)] pb-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-                          <span className="material-symbols-outlined text-[20px]">
-                            description
-                          </span>
-                        </div>
+                        <FileText className="w-4 h-4 text-[#85858b]" strokeWidth={1.5} />
                         <div>
-                          <div className="text-sm font-bold text-white">
+                          <div className="text-sm font-medium text-[#ededed]">
                             Q3_Portfolio_Holdings.pdf
                           </div>
-                          <div className="text-xs text-zinc-400">
-                            Indexed into 18 chunks • 768d HNSW Vector
+                          <div className="text-xs text-[#85858b] font-mono">
+                            18 chunks · 768-dim HNSW
                           </div>
                         </div>
                       </div>
-                      <span className="px-3 py-1 rounded-md bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 font-semibold text-xs">
-                        Verified Clean
-                      </span>
+                      <span className="font-mono text-xs text-[#4cc38a]">INDEXED</span>
                     </div>
-                    <div className="p-3.5 bg-zinc-900 rounded-xl text-xs text-zinc-300 border border-zinc-800/80">
-                      <span className="font-bold text-emerald-400">
-                        [Evidence Chunk #42]:
-                      </span>{" "}
-                      &quot;Domestic Equity allocation stands at 65.4% across
-                      broad-market index funds and large-cap leaders.&quot;
+                    <div className="p-3.5 rounded-lg bg-[#19191b] border border-[rgba(237,237,237,0.08)] text-xs text-[#a1a1a6] leading-relaxed">
+                      <span className="font-mono text-[#4cc38a] mr-2">[CHUNK-42]</span>
+                      Domestic equity allocation stands at 65.4% across broad-market index funds and large-cap holdings.
                     </div>
                   </div>
                 </div>
               )}
 
               {activeTab === "simulator" && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-                  <div className="md:col-span-1 space-y-4">
-                    <span className="px-3 py-1 rounded-md bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 font-semibold text-xs">
-                      What-If Compounding Engine
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                  <div className="lg:col-span-5 space-y-4">
+                    <span className="font-mono text-xs text-[#4cc38a]">
+                      03 / Compounding engine
                     </span>
-                    <h3 className="font-display font-extrabold text-2xl text-white">
-                      Financial Scenario Simulator
+                    <h3 className="text-xl sm:text-2xl font-medium text-[#ededed]">
+                      What-if financial scenario simulator
                     </h3>
-                    <p className="text-sm text-zinc-400 leading-relaxed">
-                      Experiment with hypothetical life adjustments: step up SIP
-                      by ₹5,000, deploy a lump sum bonus, or cut living costs.
-                      See 10-year compounding trajectories.
+                    <p className="text-sm text-[#a1a1a6] leading-relaxed">
+                      Test step-up monthly SIPs, one-time bonuses, or horizon shifts before committing capital, comparing baseline vs. adjusted outcomes year by year.
                     </p>
                     <Link
                       href="/scenarios"
-                      className="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 hover:text-emerald-300 group"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#ededed] hover:text-[#4cc38a] transition-colors"
                     >
-                      <span>Launch Simulator</span>
-                      <span className="group-hover:translate-x-1 transition-transform">→</span>
+                      <span>Open scenario simulator</span>
+                      <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                     </Link>
                   </div>
-                  <div className="md:col-span-2 bg-zinc-950/80 p-6 rounded-2xl border border-zinc-800 shadow-lg space-y-5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-white">
-                        Scenario: Step Up Monthly SIP +₹5,000
+
+                  <div className="lg:col-span-7 rounded-xl bg-[#141415] border border-[rgba(237,237,237,0.08)] p-5 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-sm font-medium text-[#ededed]">
+                        Step up monthly SIP by ₹5,000
                       </span>
-                      <span className="px-3 py-1 rounded-md bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
-                        +₹18.4 Lakhs Compounded Gain
+                      <span className="font-mono text-xs text-[#4cc38a] tabular-nums">
+                        +₹18,40,000 delta
                       </span>
                     </div>
-                    <div className="h-3 rounded-full bg-zinc-800 overflow-hidden flex border border-white/5">
-                      <div className="h-full bg-zinc-600 w-[45%]"></div>
-                      <div className="h-full bg-gradient-to-r from-emerald-500 to-emerald-400 w-[35%] shadow-[0_0_12px_rgba(16,185,129,0.5)]"></div>
-                    </div>
-                    <div className="flex items-center justify-between text-xs text-zinc-400">
-                      <span>Baseline Corpus: ₹42.5L</span>
-                      <span className="font-bold text-emerald-400">
-                        Simulated Corpus: ₹60.9L
-                      </span>
+                    <div className="space-y-2">
+                      <div className="h-2 rounded-full bg-[#232325] overflow-hidden flex">
+                        <div className="h-full bg-[#85858b] w-[70%]" />
+                        <div className="h-full bg-[#4cc38a] w-[30%]" />
+                      </div>
+                      <div className="flex items-center justify-between text-xs text-[#85858b] font-mono tabular-nums">
+                        <span>Baseline: ₹42,50,000</span>
+                        <span className="text-[#ededed]">Simulated: ₹60,90,000</span>
+                      </div>
                     </div>
                   </div>
                 </div>
               )}
 
               {activeTab === "guardrails" && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-                  <div className="md:col-span-1 space-y-4">
-                    <span className="px-3 py-1 rounded-md bg-rose-950/60 border border-rose-500/30 text-rose-300 font-semibold text-xs">
-                      Multi-Layer Safety Engine
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                  <div className="lg:col-span-5 space-y-4">
+                    <span className="font-mono text-xs text-[#4cc38a]">
+                      04 / Verification ledger
                     </span>
-                    <h3 className="font-display font-extrabold text-2xl text-white">
-                      Numerical Claim Ledger &amp; Legal Compliance
+                    <h3 className="text-xl sm:text-2xl font-medium text-[#ededed]">
+                      Numerical claim audit and compliance
                     </h3>
-                    <p className="text-sm text-zinc-400 leading-relaxed">
-                      Every currency and percentage value in AI advice is
-                      cross-checked against verified financial context. No
-                      guarantees or speculation allowed.
+                    <p className="text-sm text-[#a1a1a6] leading-relaxed">
+                      Every currency figure and percentage inside an advisor response is matched against your database context before release, with explicit risk disclosures.
                     </p>
                     <Link
                       href="/why-this-plan"
-                      className="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 hover:text-emerald-300 group"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#ededed] hover:text-[#4cc38a] transition-colors"
                     >
-                      <span>View Safety Audit Trail</span>
-                      <span className="group-hover:translate-x-1 transition-transform">→</span>
+                      <span>Inspect safety audit trail</span>
+                      <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                     </Link>
                   </div>
-                  <div className="md:col-span-2 bg-zinc-950/80 p-6 rounded-2xl border border-zinc-800 shadow-lg space-y-3.5">
-                    <div className="flex items-center gap-2 text-xs font-bold text-emerald-400">
-                      <span className="material-symbols-outlined text-[18px]">
-                        check_circle
-                      </span>
-                      <span>100% Numerical Claims Coverage Enforced</span>
+
+                  <div className="lg:col-span-7 rounded-xl bg-[#141415] border border-[rgba(237,237,237,0.08)] p-5 space-y-3">
+                    <div className="flex items-center gap-2 text-xs text-[#4cc38a]">
+                      <CheckCircle2 className="w-4 h-4" strokeWidth={1.5} />
+                      <span>Numerical claims coverage verified</span>
                     </div>
-                    <div className="p-3.5 bg-zinc-900 rounded-xl text-xs font-mono text-zinc-300 border border-zinc-800/80">
-                      Claimed: monthly_surplus = ₹40,000.00 &lt;-- Verified
-                      against context.metrics.monthly_surplus (Match: TRUE)
+                    <div className="p-3.5 rounded-lg bg-[#19191b] border border-[rgba(237,237,237,0.08)] font-mono text-xs text-[#a1a1a6] tabular-nums">
+                      monthly_surplus = ₹40,000 == context.metrics.monthly_surplus (MATCH)
                     </div>
-                    <div className="text-[11px] text-zinc-500 italic">
-                      Educational risk-tolerance indicator only. Not guaranteed
-                      financial advice.
-                    </div>
+                    <p className="text-xs text-[#85858b]">
+                      Educational analytical tool only. Projections do not guarantee future returns.
+                    </p>
                   </div>
                 </div>
               )}
@@ -463,150 +431,88 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 9 MODULAR APP SCREENS CATALOG */}
-        <section className="py-24 px-4 sm:px-8 lg:px-12 2xl:px-16 max-w-[1600px] mx-auto w-full">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="px-3.5 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
-              FULL SUITE EXPERIENCE
-            </span>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-white mt-3 tracking-tight">
-              Explore Every Feature In Depth
+        {/* 9 MODULAR APP SCREENS */}
+        <section id="modules" className="py-20 px-4 sm:px-8 max-w-[1440px] mx-auto w-full">
+          <div className="max-w-xl mb-12">
+            <h2 className="text-2xl sm:text-3xl font-medium text-[#ededed] tracking-[-0.02em]">
+              Nine workspaces for planning and audit
             </h2>
-            <p className="text-sm text-zinc-400 mt-2.5">
-              Direct access to all 9 production modules designed to give you
-              complete mastery over your financial future.
+            <p className="text-sm text-[#a1a1a6] mt-2">
+              Direct entry into every module of the platform, sharing one financial baseline and verification trail.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                title: "Personal Wealth Overview",
-                path: "/dashboard",
-                icon: "monitoring",
-                desc: "Total net worth tracking, monthly surplus, and real-time 2030 goal progress bar.",
-                tag: "Core Dashboard",
-              },
-              {
-                title: "Profile & Risk Assessment",
-                path: "/profile",
-                icon: "tune",
-                desc: "Calibrate cash baseline, income, expenses, and complete 5-question risk scoring.",
-                tag: "Foundation",
-              },
-              {
-                title: "Read Documents (Hybrid RAG)",
-                path: "/documents",
-                icon: "folder_managed",
-                desc: "PDF statement ingestion, 768-dim embeddings, and grounded chunk-level Q&A.",
-                tag: "Intelligence",
-              },
-              {
-                title: "Compare Stocks & Funds",
-                path: "/compare",
-                icon: "balance",
-                desc: "Side-by-side matrix comparing FD, Index Funds, PPF, and stocks with future values.",
-                tag: "Comparison Engine",
-              },
-              {
-                title: "Why This Plan? (Safety Audits)",
-                path: "/why-this-plan",
-                icon: "security",
-                desc: "Full mathematical proof, numerical claims coverage ledger, and SEC compliance.",
-                tag: "Guardrails",
-              },
-              {
-                title: "Financial Scenario Simulator",
-                path: "/scenarios",
-                icon: "timeline",
-                desc: "What-If sliders for step-up SIPs, bonus lump sums, and 10-year compounding trajectories.",
-                tag: "Simulation",
-              },
-              {
-                title: "LangGraph Research Agent",
-                path: "/research",
-                icon: "psychology",
-                desc: "Autonomous multi-step agent executing bounded regulatory tools and facts.",
-                tag: "Agentic AI",
-              },
-              {
-                title: "Analysis History & Diff",
-                path: "/history",
-                icon: "history",
-                desc: "Compare two snapshots to view automated net worth and goal delta progression.",
-                tag: "Memory Diff",
-              },
-              {
-                title: "Bank-Grade JWT Authentication",
-                path: "/login",
-                icon: "verified_user",
-                desc: "Secure tenant-isolated authentication backed by FastAPI JWT tokens and bcrypt password hashing.",
-                tag: "Security",
-              },
-            ].map((feature, i) => (
-              <TiltCard key={i} maxTilt={7}>
-                <SpotlightCard
-                  className="h-full border border-white/10 bg-zinc-900/50 backdrop-blur-xl hover:border-emerald-500/50 transition-all rounded-3xl"
-                  spotlightColor="rgba(16, 185, 129, 0.15)"
-                  borderColor="rgba(16, 185, 129, 0.45)"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {MODULE_CATALOG.map((feature) => {
+              const Icon = feature.icon;
+              return (
+                <Link
+                  key={feature.path}
+                  href={feature.path}
+                  className="group rounded-xl bg-[#19191b] border border-[rgba(237,237,237,0.08)] hover:border-[rgba(237,237,237,0.18)] hover:bg-[#1e1e21] p-5 flex flex-col justify-between transition-colors duration-150"
                 >
-                  <Link
-                    href={feature.path}
-                    className="group p-7 rounded-3xl flex flex-col justify-between h-full"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-5">
-                        <div className="w-11 h-11 rounded-2xl bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-zinc-950 transition-all flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.2)]">
-                          <span className="material-symbols-outlined text-[24px]">
-                            {feature.icon}
-                          </span>
-                        </div>
-                        <span className="px-3 py-1 rounded-full bg-zinc-800/80 border border-zinc-700/60 text-zinc-300 font-medium text-[11px]">
-                          {feature.tag}
-                        </span>
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-8 h-8 rounded-lg bg-[#232325] border border-[rgba(237,237,237,0.08)] text-[#a1a1a6] group-hover:text-[#ededed] flex items-center justify-center transition-colors">
+                        <Icon className="w-4 h-4" strokeWidth={1.5} />
                       </div>
-                      <h3 className="font-display font-bold text-lg text-white group-hover:text-emerald-400 transition-colors">
-                        {feature.title}
-                      </h3>
-                      <p className="text-xs text-zinc-400 mt-2.5 leading-relaxed">
-                        {feature.desc}
-                      </p>
+                      <span className="font-mono text-[11px] text-[#85858b]">
+                        {feature.tag}
+                      </span>
                     </div>
-                    <div className="mt-6 pt-3.5 border-t border-white/10 flex items-center text-xs font-bold text-emerald-400 group-hover:translate-x-1 transition-transform">
-                      <span>Launch View →</span>
-                    </div>
-                  </Link>
-                </SpotlightCard>
-              </TiltCard>
-            ))}
+
+                    <h3 className="text-base font-medium text-[#ededed]">
+                      {feature.title}
+                    </h3>
+                    <p className="text-xs text-[#a1a1a6] mt-2 leading-relaxed">
+                      {feature.desc}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 pt-3 border-t border-[rgba(237,237,237,0.06)] flex items-center justify-between text-xs text-[#85858b] group-hover:text-[#ededed] transition-colors">
+                    <span>Open module</span>
+                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </section>
 
         {/* CALL TO ACTION */}
-        <section className="py-24 px-6 lg:px-12 bg-gradient-to-b from-zinc-950 via-[#0a1410] to-[#090a0f] text-white text-center border-t border-white/10 relative overflow-hidden">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none" />
+        <section className="py-20 px-4 sm:px-8 bg-[#0f0f10] border-t border-[rgba(237,237,237,0.08)]">
+          <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-xl">
+              <h2 className="text-2xl sm:text-3xl font-medium text-[#ededed] tracking-[-0.02em]">
+                Set up your financial baseline
+              </h2>
+              <p className="text-sm text-[#a1a1a6]">
+                Record your income, expenses, and goals to inspect deterministic shortfall calculations and grounded AI recommendations.
+              </p>
+            </div>
 
-          <div className="max-w-3xl mx-auto space-y-6 relative z-10">
-            <span className="px-3.5 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-400 text-xs font-semibold shadow-[0_0_15px_rgba(16,185,129,0.25)]">
-              READY FOR PRODUCTION
-            </span>
-            <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
-              Start Your Grounded Financial Journey
-            </h2>
-            <p className="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-              Join forward-thinking investors who trust deterministic mathematics
-              over speculative promises.
-            </p>
-            <div className="pt-3">
-              <button
-                onClick={() => {
-                  setAuthMode("register");
-                  setIsAuthOpen(true);
-                }}
-                className="px-9 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-zinc-950 font-bold text-sm shadow-[0_0_30px_rgba(16,185,129,0.4)] hover:shadow-[0_0_45px_rgba(16,185,129,0.6)] hover:scale-105 transition-all cursor-pointer"
-              >
-                Create Free Account
-              </button>
+            <div className="flex items-center gap-3">
+              {user ? (
+                <Link
+                  href="/dashboard"
+                  className="btn-primary h-11 px-5 text-sm inline-flex items-center gap-2"
+                >
+                  <span>Go to dashboard</span>
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthMode("register");
+                    setIsAuthOpen(true);
+                  }}
+                  className="btn-primary h-11 px-5 text-sm inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <span>Create free account</span>
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                </button>
+              )}
             </div>
           </div>
         </section>
@@ -620,7 +526,7 @@ export default function HomePage() {
         onClose={() => setIsAuthOpen(false)}
         onSuccess={() => {
           setIsAuthOpen(false);
-          window.location.href = "/dashboard";
+          router.push("/dashboard");
         }}
       />
     </div>

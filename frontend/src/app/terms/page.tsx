@@ -3,142 +3,150 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Link from "next/link";
-import { ShieldAlert, FileText, ArrowLeft, AlertTriangle } from "lucide-react";
+import { ArrowLeft, AlertTriangle } from "lucide-react";
 
 export default function TermsAndConditionsPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-[#090a0f] text-[#f8fafc]">
+    <div className="flex flex-col min-h-screen bg-[#141415] text-[#ededed]">
       <Navbar />
 
-      <main className="flex-1 pt-28 pb-20 px-4 sm:px-8 lg:px-12 2xl:px-16 max-w-[1200px] mx-auto w-full">
-        {/* Breadcrumb Navigation */}
+      <main className="flex-1 py-12 px-4 sm:px-8 max-w-[960px] mx-auto w-full">
         <div className="mb-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-700 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#a1a1a6] hover:text-[#ededed] transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Home</span>
+            <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
+            <span>Back to home</span>
           </Link>
         </div>
 
         {/* Page Header */}
-        <div className="bg-white rounded-2xl p-8 sm:p-10 border border-slate-200/80 shadow-xs mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-slate-100 text-slate-800 font-semibold text-xs uppercase tracking-wider mb-3">
-            <FileText className="w-3.5 h-3.5 text-indigo-700" />
-            <span>Statutory Legal Agreement</span>
+        <header className="rounded-2xl bg-[#19191b] border border-[rgba(237,237,237,0.08)] p-6 sm:p-8 mb-6">
+          <div className="inline-flex items-center gap-2 text-xs text-[#a1a1a6] mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4cc38a]" />
+            <span>Statutory legal agreement</span>
+            <span className="font-mono text-[11px] text-[#85858b]">EFFECTIVE 2026-01-01</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-display tracking-tight">
-            Terms and Conditions
+          <h1 className="text-2xl sm:text-3xl font-medium text-[#ededed] tracking-tight">
+            Terms and conditions
           </h1>
-          <p className="text-sm text-slate-500 mt-2 max-w-2xl leading-relaxed">
-            Effective Date: January 1, 2026. Please read these terms carefully before accessing or using AI Investment Advisor.
+          <p className="text-sm text-[#a1a1a6] mt-2 max-w-2xl leading-relaxed">
+            Please read these terms carefully before accessing or using AI Investment Advisor.
           </p>
-        </div>
+        </header>
 
         {/* Terms Body */}
-        <div className="bg-white rounded-2xl p-8 sm:p-10 border border-slate-200/80 shadow-xs space-y-10 text-slate-700 text-sm leading-relaxed">
-          {/* Statutory Advisory Disclaimer Box */}
-          <div className="p-5 rounded-xl bg-amber-50/70 border border-amber-200 text-amber-950 space-y-2">
-            <div className="flex items-center gap-2 font-bold text-xs uppercase tracking-wider text-amber-900">
-              <AlertTriangle className="w-4 h-4 text-amber-700" />
-              <span>Mandatory Statutory Disclaimer</span>
+        <div className="rounded-2xl bg-[#19191b] border border-[rgba(237,237,237,0.08)] p-6 sm:p-8 space-y-8 text-sm text-[#a1a1a6] leading-relaxed">
+          {/* Mandatory Statutory Disclaimer */}
+          <div className="p-4 rounded-xl bg-[#d99b26]/10 border border-[#d99b26]/25 space-y-2">
+            <div className="flex items-center gap-2 font-medium text-xs text-[#d99b26]">
+              <AlertTriangle className="w-4 h-4 flex-shrink-0" strokeWidth={1.5} />
+              <span>Mandatory statutory disclaimer</span>
             </div>
-            <p className="text-xs leading-relaxed">
-              AI Investment Advisor is an educational and analytical decision-support workspace combining deterministic mathematical calculations with retrieval-augmented language models. The software does not provide formal individualized investment advice under the SEBI (Investment Advisers) Regulations, 2013 or SEC Investment Advisers Act of 1940. Outputs are generated for informational purposes only. Always consult a qualified, licensed financial professional before executing investment transactions.
+            <p className="text-xs text-[#ededed] leading-relaxed">
+              AI Investment Advisor is an educational and analytical decision-support workspace combining deterministic calculations with retrieval-augmented language models. It does not provide individualized investment advice under the SEBI (Investment Advisers) Regulations, 2013 or SEC Investment Advisers Act of 1940. Consult a licensed financial professional before executing investment transactions.
             </p>
           </div>
 
-          {/* Section 1 */}
-          <section className="space-y-3">
-            <h2 className="text-lg font-bold text-slate-900 font-display flex items-center gap-2">
-              <span className="w-6 h-6 rounded-md bg-indigo-50 text-indigo-700 flex items-center justify-center text-xs font-bold">1</span>
-              <span>Acceptance of Agreement</span>
+          <section className="space-y-2.5">
+            <h2 className="text-base font-medium text-[#ededed] flex items-center gap-2.5">
+              <span className="w-6 h-6 rounded-md bg-[#232325] border border-[rgba(237,237,237,0.08)] text-[#ededed] font-mono text-xs flex items-center justify-center">
+                1
+              </span>
+              <span>Acceptance of agreement</span>
             </h2>
             <p>
-              By creating an account, accessing, or utilizing any portion of this application, you agree to be bound by these Terms and Conditions and our Privacy Policy. If you do not accept these terms, you must discontinue use of the platform immediately.
+              By creating an account or using any portion of this application, you agree to be bound by these Terms and Conditions and our Privacy Policy. If you do not accept these terms, discontinue use of the platform immediately.
             </p>
           </section>
 
-          {/* Section 2 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-bold text-slate-900 font-display flex items-center gap-2">
-              <span className="w-6 h-6 rounded-md bg-indigo-50 text-indigo-700 flex items-center justify-center text-xs font-bold">2</span>
-              <span>Nature of Service &amp; Non-Execution</span>
+            <h2 className="text-base font-medium text-[#ededed] flex items-center gap-2.5">
+              <span className="w-6 h-6 rounded-md bg-[#232325] border border-[rgba(237,237,237,0.08)] text-[#ededed] font-mono text-xs flex items-center justify-center">
+                2
+              </span>
+              <span>Nature of service &amp; non-execution</span>
             </h2>
             <p>
-              The platform provides computational tools including cash flow calculations, goal trajectory simulations, hybrid document search, and comparative analysis:
+              The platform provides computational tools including cash-flow analysis, goal simulations, hybrid document search, and asset comparisons:
             </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-slate-600">
+            <ul className="list-disc pl-5 space-y-1.5">
               <li>
-                <strong>No Brokerage or Order Execution:</strong> The platform does not hold custody of client assets, execute trades, route securities orders, or manage investment portfolios directly.
+                <span className="text-[#ededed] font-medium">No brokerage or execution:</span>{" "}
+                We do not hold custody of assets, execute trades, route orders, or manage portfolios.
               </li>
               <li>
-                <strong>No Performance Guarantees:</strong> Capital market instruments (including equities, mutual funds, ETFs, and foreign securities) fluctuate in value and involve risk of principal loss. Past performance, backtests, and deterministic mathematical projections do not guarantee future returns.
+                <span className="text-[#ededed] font-medium">No performance guarantees:</span>{" "}
+                Market instruments fluctuate in value and carry risk of principal loss. Projections do not guarantee future returns.
               </li>
               <li>
-                <strong>Human-in-the-Loop Principle:</strong> All recommendations are intended to assist the user in evaluating scenarios. You retain sole discretion and legal responsibility for any financial decisions made.
+                <span className="text-[#ededed] font-medium">Human-in-the-loop:</span>{" "}
+                You retain sole discretion and legal responsibility for any financial decisions made.
               </li>
             </ul>
           </section>
 
-          {/* Section 3 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-bold text-slate-900 font-display flex items-center gap-2">
-              <span className="w-6 h-6 rounded-md bg-indigo-50 text-indigo-700 flex items-center justify-center text-xs font-bold">3</span>
-              <span>User Obligations &amp; Profile Accuracy</span>
+            <h2 className="text-base font-medium text-[#ededed] flex items-center gap-2.5">
+              <span className="w-6 h-6 rounded-md bg-[#232325] border border-[rgba(237,237,237,0.08)] text-[#ededed] font-mono text-xs flex items-center justify-center">
+                3
+              </span>
+              <span>User obligations &amp; profile accuracy</span>
             </h2>
-            <p>
-              The precision of deterministic outputs relies directly upon the accuracy of user-provided information:
-            </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-slate-600">
+            <ul className="list-disc pl-5 space-y-1.5">
               <li>
-                <strong>True and Accurate Figures:</strong> You agree to provide accurate, honest financial data regarding income, liabilities, expenses, and investment goals.
+                <span className="text-[#ededed] font-medium">Accurate figures:</span>{" "}
+                Deterministic outputs depend directly on the accuracy of user-entered income, expenses, and goals.
               </li>
               <li>
-                <strong>Authorized Documents:</strong> You may only upload documents (salary slips, bank statements, tax forms, or portfolio statements) that you have lawful authorization to possess and process.
+                <span className="text-[#ededed] font-medium">Authorized documents:</span>{" "}
+                Upload only statements and reports you are lawfully authorized to possess and process.
               </li>
               <li>
-                <strong>Credential Security:</strong> You are responsible for safeguarding your login credentials and preventing unauthorized access to your account.
+                <span className="text-[#ededed] font-medium">Credential security:</span>{" "}
+                You are responsible for safeguarding your login credentials.
               </li>
             </ul>
           </section>
 
-          {/* Section 4 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-bold text-slate-900 font-display flex items-center gap-2">
-              <span className="w-6 h-6 rounded-md bg-indigo-50 text-indigo-700 flex items-center justify-center text-xs font-bold">4</span>
-              <span>Prohibited Activities</span>
+            <h2 className="text-base font-medium text-[#ededed] flex items-center gap-2.5">
+              <span className="w-6 h-6 rounded-md bg-[#232325] border border-[rgba(237,237,237,0.08)] text-[#ededed] font-mono text-xs flex items-center justify-center">
+                4
+              </span>
+              <span>Prohibited activities</span>
             </h2>
-            <p>
-              When using the platform, you agree not to:
-            </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-slate-600">
-              <li>Upload malicious files, viruses, or corrupted PDFs intended to compromise document extraction pipelines.</li>
-              <li>Attempt to bypass rate limits, authentication boundaries, tenant isolation, or safety audit filters.</li>
-              <li>Reverse engineer, decompile, or extract the underlying model weights, system prompts, or proprietary algorithms.</li>
-              <li>Use automated scripts or scrapers to extract platform data without prior written authorization.</li>
+            <ul className="list-disc pl-5 space-y-1.5">
+              <li>Uploading malicious or corrupted PDFs intended to compromise extraction pipelines.</li>
+              <li>Attempting to bypass rate limits, authentication boundaries, tenant isolation, or audit filters.</li>
+              <li>Reverse engineering underlying prompts, schemas, or proprietary logic.</li>
+              <li>Automated scraping of platform endpoints without prior written authorization.</li>
             </ul>
           </section>
 
-          {/* Section 5 */}
-          <section className="space-y-3">
-            <h2 className="text-lg font-bold text-slate-900 font-display flex items-center gap-2">
-              <span className="w-6 h-6 rounded-md bg-indigo-50 text-indigo-700 flex items-center justify-center text-xs font-bold">5</span>
-              <span>Limitation of Liability</span>
+          <section className="space-y-2.5">
+            <h2 className="text-base font-medium text-[#ededed] flex items-center gap-2.5">
+              <span className="w-6 h-6 rounded-md bg-[#232325] border border-[rgba(237,237,237,0.08)] text-[#ededed] font-mono text-xs flex items-center justify-center">
+                5
+              </span>
+              <span>Limitation of liability</span>
             </h2>
             <p>
-              To the fullest extent permitted by applicable law, AI Investment Advisor, its creators, contributors, and hosting providers shall not be liable for any direct, indirect, incidental, consequential, or punitive damages, including financial loss, lost profits, portfolio depreciation, or tax penalties resulting from your use of or reliance upon platform calculations, simulations, or AI outputs.
+              To the fullest extent permitted by law, AI Investment Advisor and its contributors shall not be liable for any direct, indirect, incidental, or consequential damages resulting from your use of or reliance upon platform calculations, simulations, or AI outputs.
             </p>
           </section>
 
-          {/* Section 6 */}
-          <section className="space-y-3 border-t border-slate-100 pt-6">
-            <h2 className="text-lg font-bold text-slate-900 font-display">
-              Governing Law &amp; Inquiries
+          <section className="space-y-2 border-t border-[rgba(237,237,237,0.08)] pt-6">
+            <h2 className="text-base font-medium text-[#ededed]">
+              Governing law &amp; inquiries
             </h2>
-            <p className="text-xs text-slate-600">
-              These terms are governed by the laws of India. For questions concerning these terms, contact our legal desk at: <span className="font-mono text-indigo-700">legal@aiinvestmentadvisor.com</span>.
+            <p className="text-xs text-[#a1a1a6]">
+              These terms are governed by the laws of India. Contact{" "}
+              <span className="font-mono text-[#ededed]">
+                legal@aiinvestmentadvisor.com
+              </span>{" "}
+              for legal inquiries.
             </p>
           </section>
         </div>

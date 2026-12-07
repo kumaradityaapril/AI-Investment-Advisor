@@ -1,21 +1,15 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import AppShell from "@/components/AppShell";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { apiRequest } from "@/lib/api";
 import {
-  Wallet,
   Target,
-  ShieldCheck,
-  TrendingUp,
   AlertCircle,
   Plus,
   Trash2,
   CheckCircle2,
-  ArrowRight,
-  Info,
 } from "lucide-react";
 
 interface ProfileData {
@@ -56,7 +50,6 @@ export default function ProfilePage() {
   const [goals, setGoals] = useState<GoalItem[]>([]);
   const [riskAssessment, setRiskAssessment] = useState<RiskAssessmentData | null>(null);
 
-  // Risk questionnaire answers (0 to 4)
   const [riskAnswers, setRiskAnswers] = useState({
     investment_experience: 2,
     time_horizon: 3,
@@ -65,7 +58,6 @@ export default function ProfilePage() {
     financial_stability: 3,
   });
 
-  // Goal Form State
   const [newGoalTitle, setNewGoalTitle] = useState("");
   const [newGoalType, setNewGoalType] = useState("Retirement");
   const [newGoalTarget, setNewGoalTarget] = useState("");
@@ -76,12 +68,14 @@ export default function ProfilePage() {
   const [isSavingProfile, setIsSavingProfile] = useState(false);
   const [isAddingGoal, setIsAddingGoal] = useState(false);
   const [isSubmittingRisk, setIsSubmittingRisk] = useState(false);
-  const [statusMessage, setStatusMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [statusMessage, setStatusMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
 
   const fetchProfileAndGoals = useCallback(async () => {
     setIsLoading(true);
     try {
-      // 1. Fetch Profile
       try {
         const pData = await apiRequest<ProfileData>("/profile/me");
         if (pData) {
@@ -94,25 +88,23 @@ export default function ProfilePage() {
             monthly_investment_capacity: pData.monthly_investment_capacity ?? 0,
           });
         }
-      } catch (err: any) {
-        // If 404, user hasn't created profile yet
+      } catch {
+        // Profile not created yet
       }
 
-      // 2. Fetch Goals
       try {
         const gData = await apiRequest<GoalItem[]>("/goals");
         setGoals(gData || []);
-      } catch (err) {
+      } catch {
         // ignore
       }
 
-      // 3. Fetch Risk Assessment
       try {
         const rData = await apiRequest<RiskAssessmentData>("/risk-assessments/latest");
         if (rData) {
           setRiskAssessment(rData);
         }
-      } catch (err) {
+      } catch {
         // ignore
       }
     } finally {
@@ -124,7 +116,6 @@ export default function ProfilePage() {
     fetchProfileAndGoals();
   }, [fetchProfileAndGoals]);
 
-  // Derived live metrics
   const incomeNum = Number(profile.monthly_income) || 0;
   const expenseNum = Number(profile.monthly_expenses) || 0;
   const savingsNum = Number(profile.savings) || 0;
@@ -146,13 +137,20 @@ export default function ProfilePage() {
           monthly_expenses: Number(profile.monthly_expenses) || 0,
           savings: Number(profile.savings) || 0,
           existing_investments: Number(profile.existing_investments) || 0,
-          monthly_investment_capacity: Number(profile.monthly_investment_capacity) || surplus,
+          monthly_investment_capacity:
+            Number(profile.monthly_investment_capacity) || surplus,
         }),
       });
       setProfile(updated);
-      setStatusMessage({ type: "success", text: "Profile baseline saved successfully to backend." });
+      setStatusMessage({
+        type: "success",
+        text: "Financial baseline saved to database.",
+      });
     } catch (err: any) {
-      setStatusMessage({ type: "error", text: err.message || "Failed to update profile." });
+      setStatusMessage({
+        type: "error",
+        text: err.message || "Failed to update profile.",
+      });
     } finally {
       setIsSavingProfile(false);
     }
@@ -173,7 +171,9 @@ export default function ProfilePage() {
           goal_type: newGoalType,
           target_amount: parseFloat(newGoalTarget),
           time_horizon_months: parseInt(newGoalHorizonMonths) || 60,
-          planned_monthly_investment: newGoalMonthlySip ? parseFloat(newGoalMonthlySip) : null,
+          planned_monthly_investment: newGoalMonthlySip
+            ? parseFloat(newGoalMonthlySip)
+            : null,
         }),
       });
 
@@ -181,9 +181,15 @@ export default function ProfilePage() {
       setNewGoalTitle("");
       setNewGoalTarget("");
       setNewGoalMonthlySip("");
-      setStatusMessage({ type: "success", text: `Goal "${created.title}" registered.` });
+      setStatusMessage({
+        type: "success",
+        text: `Goal "${created.title}" registered.`,
+      });
     } catch (err: any) {
-      setStatusMessage({ type: "error", text: err.message || "Failed to create goal." });
+      setStatusMessage({
+        type: "error",
+        text: err.message || "Failed to create goal.",
+      });
     } finally {
       setIsAddingGoal(false);
     }
@@ -195,7 +201,10 @@ export default function ProfilePage() {
       setGoals((prev) => prev.filter((g) => g.id !== goalId));
       setStatusMessage({ type: "success", text: "Goal removed." });
     } catch (err: any) {
-      setStatusMessage({ type: "error", text: err.message || "Could not delete goal." });
+      setStatusMessage({
+        type: "error",
+        text: err.message || "Could not delete goal.",
+      });
     }
   };
 
@@ -211,10 +220,13 @@ export default function ProfilePage() {
       setRiskAssessment(res);
       setStatusMessage({
         type: "success",
-        text: `Risk Assessment updated: Tier set to ${res.risk_category.toUpperCase()} (Score: ${res.risk_score}/20).`,
+        text: `Risk assessment updated: ${res.risk_category} (${res.risk_score}/20).`,
       });
     } catch (err: any) {
-      setStatusMessage({ type: "error", text: err.message || "Failed to evaluate risk." });
+      setStatusMessage({
+        type: "error",
+        text: err.message || "Failed to evaluate risk.",
+      });
     } finally {
       setIsSubmittingRisk(false);
     }
@@ -222,457 +234,485 @@ export default function ProfilePage() {
 
   return (
     <ProtectedRoute>
-      <div className="flex flex-col min-h-screen bg-[#090a0f] text-[#f8fafc]">
-        <Navbar />
-
-        <main className="flex-1 pt-28 pb-20 px-4 sm:px-8 lg:px-12 2xl:px-16 max-w-[1600px] mx-auto w-full">
-          {/* HEADER CONTEXT */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between pb-8 border-b border-white/10 gap-4 mb-8">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-semibold text-xs tracking-wider uppercase mb-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>Deterministic Financial Profile Engine</span>
-              </div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-white font-display tracking-tight">
-                Investor Profile &amp; Risk Blueprint
-              </h1>
-              <p className="text-sm sm:text-base text-zinc-400 max-w-2xl mt-1">
-                Calibrate your income, expenses, liquid buffers, and risk score. Every figure is saved to the database and used for deterministic shortfall calculation and AI advice.
-              </p>
+      <AppShell>
+        {/* Header */}
+        <header className="flex flex-col md:flex-row md:items-end justify-between pb-6 border-b border-[rgba(237,237,237,0.08)] gap-4 mb-8">
+          <div>
+            <div className="inline-flex items-center gap-2 text-xs text-[#a1a1a6] mb-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#4cc38a]" />
+              <span>Financial baseline</span>
+              <span className="font-mono text-[11px] text-[#85858b]">PROFILE-DB</span>
             </div>
+            <h1 className="text-2xl sm:text-3xl font-medium text-[#ededed] tracking-[-0.02em]">
+              Profile &amp; risk calibration
+            </h1>
+            <p className="text-sm text-[#a1a1a6] max-w-2xl mt-1">
+              Set monthly income, expenses, liquid savings, goals, and your 5-question SEBI risk profile.
+            </p>
+          </div>
 
-            {statusMessage && (
-              <div
-                className={`p-4 rounded-2xl flex items-center gap-3 text-sm font-medium ${
-                  statusMessage.type === "success"
-                    ? "bg-emerald-950/70 text-emerald-300 border border-emerald-500/40"
-                    : "bg-rose-950/70 text-rose-300 border border-rose-500/40"
-                }`}
-              >
-                {statusMessage.type === "success" ? (
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0" />
+          {statusMessage && (
+            <div
+              className={`px-4 py-2.5 rounded-lg flex items-center gap-2.5 text-xs ${
+                statusMessage.type === "success"
+                  ? "bg-[#4cc38a]/10 text-[#4cc38a] border border-[#4cc38a]/25"
+                  : "bg-[#e5484d]/10 text-[#e5484d] border border-[#e5484d]/25"
+              }`}
+            >
+              {statusMessage.type === "success" ? (
+                <CheckCircle2 className="w-4 h-4 flex-shrink-0" strokeWidth={1.5} />
+              ) : (
+                <AlertCircle className="w-4 h-4 flex-shrink-0" strokeWidth={1.5} />
+              )}
+              <span>{statusMessage.text}</span>
+            </div>
+          )}
+        </header>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left 7 cols: Cash Flow & Goals */}
+          <div className="lg:col-span-7 space-y-6">
+            {/* Cash Flow Form */}
+            <section className="rounded-2xl bg-[#19191b] border border-[rgba(237,237,237,0.08)] p-6">
+              <div className="flex items-center justify-between pb-4 border-b border-[rgba(237,237,237,0.08)] mb-5">
+                <div>
+                  <h2 className="text-base font-medium text-[#ededed]">
+                    Cash flow &amp; balance sheet
+                  </h2>
+                  <p className="text-xs text-[#85858b] mt-0.5">
+                    Monthly inflows, living costs, and accumulated capital
+                  </p>
+                </div>
+                <span className="font-mono text-[11px] text-[#85858b]">
+                  {isLoading ? "LOADING" : "SYNCED"}
+                </span>
+              </div>
+
+              <form onSubmit={handleUpdateProfile} className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-medium text-[#a1a1a6] mb-1.5">
+                      Monthly income (₹)
+                    </label>
+                    <input
+                      type="number"
+                      min="0"
+                      value={profile.monthly_income ?? ""}
+                      onChange={(e) =>
+                        setProfile({ ...profile, monthly_income: e.target.value })
+                      }
+                      className="w-full h-10 px-3.5 ledger-input text-sm tabular-nums"
+                      placeholder="100000"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-[#a1a1a6] mb-1.5">
+                      Monthly expenses (₹)
+                    </label>
+                    <input
+                      type="number"
+                      min="0"
+                      value={profile.monthly_expenses ?? ""}
+                      onChange={(e) =>
+                        setProfile({ ...profile, monthly_expenses: e.target.value })
+                      }
+                      className="w-full h-10 px-3.5 ledger-input text-sm tabular-nums"
+                      placeholder="60000"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-[#a1a1a6] mb-1.5">
+                      Emergency savings (₹)
+                    </label>
+                    <input
+                      type="number"
+                      min="0"
+                      value={profile.savings ?? ""}
+                      onChange={(e) =>
+                        setProfile({ ...profile, savings: e.target.value })
+                      }
+                      className="w-full h-10 px-3.5 ledger-input text-sm tabular-nums"
+                      placeholder="300000"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-[#a1a1a6] mb-1.5">
+                      Existing investments (₹)
+                    </label>
+                    <input
+                      type="number"
+                      min="0"
+                      value={profile.existing_investments ?? ""}
+                      onChange={(e) =>
+                        setProfile({
+                          ...profile,
+                          existing_investments: e.target.value,
+                        })
+                      }
+                      className="w-full h-10 px-3.5 ledger-input text-sm tabular-nums"
+                      placeholder="1400000"
+                    />
+                  </div>
+                </div>
+
+                {/* Live Derived Preview */}
+                <div className="grid grid-cols-3 gap-4 p-4 rounded-xl bg-[#141415] border border-[rgba(237,237,237,0.08)]">
+                  <div>
+                    <span className="text-xs text-[#85858b] block">Monthly surplus</span>
+                    <p className="text-lg font-medium text-[#ededed] tabular-nums mt-1">
+                      ₹{surplus.toLocaleString("en-IN")}
+                    </p>
+                  </div>
+                  <div className="border-l border-[rgba(237,237,237,0.08)] pl-4">
+                    <span className="text-xs text-[#85858b] block">Savings rate</span>
+                    <p className="text-lg font-medium text-[#4cc38a] tabular-nums mt-1">
+                      {savingsRate}%
+                    </p>
+                  </div>
+                  <div className="border-l border-[rgba(237,237,237,0.08)] pl-4">
+                    <span className="text-xs text-[#85858b] block">Emergency buffer</span>
+                    <p className="text-lg font-medium text-[#ededed] tabular-nums mt-1">
+                      {emergencyCoverage} mos
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSavingProfile}
+                  className="btn-primary h-10 px-5 text-sm cursor-pointer disabled:opacity-60"
+                >
+                  {isSavingProfile ? "Saving..." : "Save financial baseline"}
+                </button>
+              </form>
+            </section>
+
+            {/* Goals Management */}
+            <section className="rounded-2xl bg-[#19191b] border border-[rgba(237,237,237,0.08)] p-6">
+              <div className="flex items-center justify-between pb-4 border-b border-[rgba(237,237,237,0.08)] mb-5">
+                <div>
+                  <h2 className="text-base font-medium text-[#ededed]">
+                    Financial goals ledger
+                  </h2>
+                  <p className="text-xs text-[#85858b] mt-0.5">
+                    Targets used for deterministic shortfall calculations
+                  </p>
+                </div>
+                <span className="font-mono text-xs text-[#a1a1a6] tabular-nums">
+                  {goals.length} registered
+                </span>
+              </div>
+
+              <div className="space-y-3 mb-6">
+                {goals.length === 0 ? (
+                  <div className="p-8 text-center rounded-xl bg-[#141415] border border-dashed border-[rgba(237,237,237,0.12)]">
+                    <Target className="w-5 h-5 text-[#85858b] mx-auto mb-2" strokeWidth={1.5} />
+                    <p className="text-sm font-medium text-[#ededed]">
+                      No financial goals added
+                    </p>
+                    <p className="text-xs text-[#85858b] mt-1">
+                      Add a target below to include it in shortfall checks.
+                    </p>
+                  </div>
                 ) : (
-                  <AlertCircle className="w-5 h-5 text-rose-400 flex-shrink-0" />
-                )}
-                <span>{statusMessage.text}</span>
-              </div>
-            )}
-          </div>
-
-          {/* SPREAD OUT 12-COLUMN WORKSPACE */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* COLUMN 1: FINANCIAL BASELINE (7 COLS) */}
-            <div className="lg:col-span-7 space-y-8">
-              {/* Cash Flow Form Card */}
-              <div className="rounded-3xl p-6 sm:p-8 bg-zinc-900/60 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.15)]">
-                <div className="flex items-center justify-between pb-6 border-b border-white/10 mb-6">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
-                      <Wallet className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h2 className="text-lg font-bold text-white font-display">
-                        Cash Flow &amp; Balance Sheet
-                      </h2>
-                      <p className="text-xs text-zinc-400">
-                        Monthly inflows, living costs, and accumulated capital
-                      </p>
-                    </div>
-                  </div>
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-300 border border-white/10">
-                    Live Sync
-                  </span>
-                </div>
-
-                <form onSubmit={handleUpdateProfile} className="space-y-6">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
-                        Monthly Income (₹)
-                      </label>
-                      <input
-                        type="number"
-                        min="0"
-                        value={profile.monthly_income ?? ""}
-                        onChange={(e) =>
-                          setProfile({ ...profile, monthly_income: e.target.value })
-                        }
-                        className="w-full px-4 py-3 rounded-xl border border-white/15 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm font-semibold text-white bg-zinc-950/90 placeholder-zinc-500 outline-none transition-all"
-                        placeholder="e.g. 100000"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
-                        Monthly Expenses (₹)
-                      </label>
-                      <input
-                        type="number"
-                        min="0"
-                        value={profile.monthly_expenses ?? ""}
-                        onChange={(e) =>
-                          setProfile({ ...profile, monthly_expenses: e.target.value })
-                        }
-                        className="w-full px-4 py-3 rounded-xl border border-white/15 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm font-semibold text-white bg-zinc-950/90 placeholder-zinc-500 outline-none transition-all"
-                        placeholder="e.g. 60000"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
-                        Emergency Savings (₹)
-                      </label>
-                      <input
-                        type="number"
-                        min="0"
-                        value={profile.savings ?? ""}
-                        onChange={(e) =>
-                          setProfile({ ...profile, savings: e.target.value })
-                        }
-                        className="w-full px-4 py-3 rounded-xl border border-white/15 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm font-semibold text-white bg-zinc-950/90 placeholder-zinc-500 outline-none transition-all"
-                        placeholder="e.g. 300000"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
-                        Existing Investments (₹)
-                      </label>
-                      <input
-                        type="number"
-                        min="0"
-                        value={profile.existing_investments ?? ""}
-                        onChange={(e) =>
-                          setProfile({ ...profile, existing_investments: e.target.value })
-                        }
-                        className="w-full px-4 py-3 rounded-xl border border-white/15 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm font-semibold text-white bg-zinc-950/90 placeholder-zinc-500 outline-none transition-all"
-                        placeholder="e.g. 1400000"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Derived Metrics Preview Banner */}
-                  <div className="grid grid-cols-3 gap-4 p-5 rounded-2xl bg-zinc-950/80 backdrop-blur-md border border-white/10 shadow-inner">
-                    <div>
-                      <span className="text-[11px] text-zinc-400 font-medium">Monthly Surplus</span>
-                      <p className="text-lg font-bold text-white font-display">
-                        ₹{surplus.toLocaleString("en-IN")}
-                      </p>
-                    </div>
-                    <div>
-                      <span className="text-[11px] text-zinc-400 font-medium">Savings Rate</span>
-                      <p className="text-lg font-bold text-emerald-400 font-display">
-                        {savingsRate}%
-                      </p>
-                    </div>
-                    <div>
-                      <span className="text-[11px] text-zinc-400 font-medium">Emergency Buffer</span>
-                      <p className="text-lg font-bold text-emerald-400 font-display">
-                        {emergencyCoverage} mos
-                      </p>
-                    </div>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={isSavingProfile}
-                    className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-zinc-950 font-bold text-sm shadow-[0_0_20px_rgba(16,185,129,0.35)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
-                  >
-                    {isSavingProfile ? "Saving to Backend..." : "Save Financial Baseline"}
-                  </button>
-                </form>
-              </div>
-
-              {/* Goals Management Card */}
-              <div className="rounded-3xl p-6 sm:p-8 bg-zinc-900/60 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.15)]">
-                <div className="flex items-center justify-between pb-6 border-b border-white/10 mb-6">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
-                      <Target className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h2 className="text-lg font-bold text-white font-display">
-                        Financial Goals Ledger
-                      </h2>
-                      <p className="text-xs text-zinc-400">
-                        Grounded target targets used for deterministic shortfall calculations
-                      </p>
-                    </div>
-                  </div>
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-950/80 text-emerald-300 border border-emerald-500/30">
-                    {goals.length} Registered
-                  </span>
-                </div>
-
-                {/* Goals List */}
-                <div className="space-y-3 mb-6">
-                  {goals.length === 0 ? (
-                    <div className="p-8 text-center rounded-2xl bg-zinc-950/60 border border-dashed border-zinc-800">
-                      <Target className="w-8 h-8 text-zinc-500 mx-auto mb-2" />
-                      <p className="text-sm font-medium text-zinc-300">No financial goals added yet.</p>
-                      <p className="text-xs text-zinc-500 mt-1">Add your first target below to calibrate shortfall analysis.</p>
-                    </div>
-                  ) : (
-                    goals.map((g) => (
-                      <div
-                        key={g.id}
-                        className="flex items-center justify-between p-4 rounded-2xl bg-zinc-950/70 backdrop-blur-md border border-white/10 hover:border-emerald-500/30 transition-all"
-                      >
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <h4 className="text-sm font-bold text-white">{g.title}</h4>
-                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 uppercase">
-                              {g.goal_type}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-4 text-xs text-zinc-400 mt-1">
-                            <span>Target: <strong className="text-zinc-200">₹{Number(g.target_amount).toLocaleString("en-IN")}</strong></span>
-                            <span>Horizon: <strong className="text-zinc-200">{g.time_horizon_months} mos</strong></span>
-                            {g.planned_monthly_investment && (
-                              <span>SIP: <strong className="text-zinc-200">₹{Number(g.planned_monthly_investment).toLocaleString("en-IN")}/mo</strong></span>
-                            )}
-                          </div>
+                  goals.map((g) => (
+                    <div
+                      key={g.id}
+                      className="flex items-center justify-between p-4 rounded-xl bg-[#141415] border border-[rgba(237,237,237,0.08)]"
+                    >
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-2">
+                          <h3 className="text-sm font-medium text-[#ededed]">
+                            {g.title}
+                          </h3>
+                          <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#19191b] text-[#a1a1a6] border border-[rgba(237,237,237,0.08)]">
+                            {g.goal_type}
+                          </span>
                         </div>
-
-                        <button
-                          onClick={() => handleDeleteGoal(g.id)}
-                          className="p-2 text-zinc-400 hover:text-rose-400 hover:bg-rose-950/40 rounded-xl transition-colors cursor-pointer"
-                          title="Delete Goal"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                        <div className="flex flex-wrap items-center gap-4 text-xs text-[#85858b] tabular-nums">
+                          <span>
+                            Target:{" "}
+                            <span className="text-[#ededed] font-mono">
+                              ₹{Math.round(Number(g.target_amount)).toLocaleString("en-IN")}
+                            </span>
+                          </span>
+                          <span>
+                            Horizon:{" "}
+                            <span className="text-[#ededed] font-mono">
+                              {g.time_horizon_months} mos
+                            </span>
+                          </span>
+                          {g.planned_monthly_investment && (
+                            <span>
+                              SIP:{" "}
+                              <span className="text-[#ededed] font-mono">
+                                ₹{Math.round(Number(g.planned_monthly_investment)).toLocaleString("en-IN")}/mo
+                              </span>
+                            </span>
+                          )}
+                        </div>
                       </div>
-                    ))
-                  )}
-                </div>
 
-                {/* Add Goal Form */}
-                <form onSubmit={handleCreateGoal} className="p-5 rounded-2xl bg-zinc-950/80 backdrop-blur-md border border-white/10 space-y-4 shadow-inner">
-                  <h4 className="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <Plus className="w-4 h-4 text-emerald-400" /> Add New Goal Target
-                  </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-[11px] font-semibold text-zinc-300 mb-1">Goal Title</label>
-                      <input
-                        type="text"
-                        required
-                        value={newGoalTitle}
-                        onChange={(e) => setNewGoalTitle(e.target.value)}
-                        placeholder="e.g. Buy Family Home"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs font-medium bg-zinc-900/90 text-white placeholder-zinc-500 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 transition-all"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-semibold text-zinc-300 mb-1">Goal Type</label>
-                      <select
-                        value={newGoalType}
-                        onChange={(e) => setNewGoalType(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs font-medium bg-zinc-900/90 text-white outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 transition-all"
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteGoal(g.id)}
+                        className="p-2 text-[#85858b] hover:text-[#e5484d] hover:bg-[#232325] rounded-lg transition-colors cursor-pointer"
+                        title="Delete goal"
+                        aria-label={`Delete ${g.title}`}
                       >
-                        <option value="Retirement">Retirement</option>
-                        <option value="Real Estate">Real Estate</option>
-                        <option value="Education">Education</option>
-                        <option value="Wealth Accumulation">Wealth Accumulation</option>
-                        <option value="Emergency Fund">Emergency Fund</option>
-                      </select>
+                        <Trash2 className="w-4 h-4" strokeWidth={1.5} />
+                      </button>
                     </div>
-                    <div>
-                      <label className="block text-[11px] font-semibold text-zinc-300 mb-1">Target Amount (₹)</label>
-                      <input
-                        type="number"
-                        required
-                        min="1000"
-                        value={newGoalTarget}
-                        onChange={(e) => setNewGoalTarget(e.target.value)}
-                        placeholder="e.g. 5000000"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs font-medium bg-zinc-900/90 text-white placeholder-zinc-500 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 transition-all"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-semibold text-zinc-300 mb-1">Horizon (Months)</label>
-                      <input
-                        type="number"
-                        required
-                        min="1"
-                        value={newGoalHorizonMonths}
-                        onChange={(e) => setNewGoalHorizonMonths(e.target.value)}
-                        placeholder="e.g. 60"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs font-medium bg-zinc-900/90 text-white placeholder-zinc-500 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 transition-all"
-                      />
-                    </div>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={isAddingGoal}
-                    className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-zinc-950 font-bold text-xs shadow-[0_0_15px_rgba(16,185,129,0.35)] transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-70"
-                  >
-                    {isAddingGoal ? "Adding Goal..." : "Add Goal Target"}
-                  </button>
-                </form>
-              </div>
-            </div>
-
-            {/* COLUMN 2: RISK ASSESSMENT QUESTIONNAIRE (5 COLS) */}
-            <div className="lg:col-span-5 space-y-6">
-              <div className="rounded-3xl p-6 sm:p-8 bg-zinc-900/60 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.15)]">
-                <div className="flex items-center justify-between pb-6 border-b border-white/10 mb-6">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
-                      <TrendingUp className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h2 className="text-lg font-bold text-white font-display">
-                        Risk Calibration
-                      </h2>
-                      <p className="text-xs text-zinc-400">
-                        SEBI-standard risk tolerance questionnaire
-                      </p>
-                    </div>
-                  </div>
-                  {riskAssessment && (
-                    <span className="text-xs font-bold px-3 py-1 rounded-md bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 uppercase tracking-wide">
-                      {riskAssessment.risk_category}
-                    </span>
-                  )}
-                </div>
-
-                {/* Active Risk Score Display */}
-                {riskAssessment && (
-                  <div className="p-5 rounded-2xl bg-zinc-950/80 backdrop-blur-md border border-emerald-500/30 mb-6 flex items-center justify-between shadow-inner">
-                    <div>
-                      <span className="text-xs text-emerald-400 font-medium">Assessed Risk Score</span>
-                      <h3 className="text-2xl font-black text-white font-display">
-                        {riskAssessment.risk_score} / 20
-                      </h3>
-                      <p className="text-[11px] text-zinc-400 mt-0.5">
-                        Tier: <strong className="capitalize text-emerald-300">{riskAssessment.risk_category}</strong>
-                      </p>
-                    </div>
-                    <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center font-bold text-sm text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
-                      {riskAssessment.risk_score}
-                    </div>
-                  </div>
+                  ))
                 )}
-
-                <div className="space-y-6">
-                  {/* Q1 */}
-                  <div>
-                    <label className="block text-xs font-bold text-zinc-200 mb-2">
-                      1. Investment Experience
-                    </label>
-                    <select
-                      value={riskAnswers.investment_experience}
-                      onChange={(e) =>
-                        setRiskAnswers({ ...riskAnswers, investment_experience: parseInt(e.target.value) })
-                      }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs bg-zinc-950/90 text-white outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 font-medium"
-                    >
-                      <option value={0}>Novice (FDs &amp; Savings only) [0 pts]</option>
-                      <option value={1}>Beginner (Mutual Funds for &lt; 2 yrs) [1 pt]</option>
-                      <option value={2}>Intermediate (Stocks &amp; Mutual Funds 2-5 yrs) [2 pts]</option>
-                      <option value={3}>Advanced (Active portfolio management &gt; 5 yrs) [3 pts]</option>
-                      <option value={4}>Expert (Derivatives, Private Equity, Real Estate) [4 pts]</option>
-                    </select>
-                  </div>
-
-                  {/* Q2 */}
-                  <div>
-                    <label className="block text-xs font-bold text-zinc-200 mb-2">
-                      2. Primary Horizon
-                    </label>
-                    <select
-                      value={riskAnswers.time_horizon}
-                      onChange={(e) =>
-                        setRiskAnswers({ ...riskAnswers, time_horizon: parseInt(e.target.value) })
-                      }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs bg-zinc-950/90 text-white outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 font-medium"
-                    >
-                      <option value={0}>Less than 1 year (High liquidity needed) [0 pts]</option>
-                      <option value={1}>1 to 3 years [1 pt]</option>
-                      <option value={2}>3 to 5 years [2 pts]</option>
-                      <option value={3}>5 to 10 years [3 pts]</option>
-                      <option value={4}>More than 10 years (Long compounding) [4 pts]</option>
-                    </select>
-                  </div>
-
-                  {/* Q3 */}
-                  <div>
-                    <label className="block text-xs font-bold text-zinc-200 mb-2">
-                      3. Reaction to 20% Portfolio Drop
-                    </label>
-                    <select
-                      value={riskAnswers.loss_reaction}
-                      onChange={(e) =>
-                        setRiskAnswers({ ...riskAnswers, loss_reaction: parseInt(e.target.value) })
-                      }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs bg-zinc-950/90 text-white outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 font-medium"
-                    >
-                      <option value={0}>Panic and liquidate everything immediately [0 pts]</option>
-                      <option value={1}>Move part to fixed deposits to stop bleeding [1 pt]</option>
-                      <option value={2}>Do nothing and wait for recovery [2 pts]</option>
-                      <option value={3}>Invest moderately more at discounted valuations [3 pts]</option>
-                      <option value={4}>Aggressively buy more with all spare liquidity [4 pts]</option>
-                    </select>
-                  </div>
-
-                  {/* Q4 */}
-                  <div>
-                    <label className="block text-xs font-bold text-zinc-200 mb-2">
-                      4. Growth Preference
-                    </label>
-                    <select
-                      value={riskAnswers.growth_preference}
-                      onChange={(e) =>
-                        setRiskAnswers({ ...riskAnswers, growth_preference: parseInt(e.target.value) })
-                      }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs bg-zinc-950/90 text-white outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 font-medium"
-                    >
-                      <option value={0}>Preserve capital strictly (Accept ~5-6% returns) [0 pts]</option>
-                      <option value={1}>Modest capital growth with minimal drawdowns [1 pt]</option>
-                      <option value={2}>Balanced return matching inflation + 4% [2 pts]</option>
-                      <option value={3}>High growth (Accept moderate volatility) [3 pts]</option>
-                      <option value={4}>Maximum long-term wealth compounding [4 pts]</option>
-                    </select>
-                  </div>
-
-                  {/* Q5 */}
-                  <div>
-                    <label className="block text-xs font-bold text-zinc-200 mb-2">
-                      5. Income Stability
-                    </label>
-                    <select
-                      value={riskAnswers.financial_stability}
-                      onChange={(e) =>
-                        setRiskAnswers({ ...riskAnswers, financial_stability: parseInt(e.target.value) })
-                      }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs bg-zinc-950/90 text-white outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 font-medium"
-                    >
-                      <option value={0}>Unpredictable or commission-dependent [0 pts]</option>
-                      <option value={1}>Freelance / Project-based contracts [1 pt]</option>
-                      <option value={2}>Private sector salary with moderate stability [2 pts]</option>
-                      <option value={3}>Established professional or stable corporate [3 pts]</option>
-                      <option value={4}>Government / Tenured / Multiple passive streams [4 pts]</option>
-                    </select>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleSubmitRisk}
-                    disabled={isSubmittingRisk}
-                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-zinc-950 font-bold text-xs shadow-[0_0_20px_rgba(16,185,129,0.35)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
-                  >
-                    {isSubmittingRisk ? "Evaluating Score..." : "Calibrate & Save Risk Tier"}
-                  </button>
-                </div>
               </div>
-            </div>
-          </div>
-        </main>
 
-        <Footer />
-      </div>
+              {/* Add Goal Form */}
+              <form
+                onSubmit={handleCreateGoal}
+                className="p-5 rounded-xl bg-[#141415] border border-[rgba(237,237,237,0.08)] space-y-4"
+              >
+                <div className="flex items-center gap-2 text-xs font-medium text-[#ededed]">
+                  <Plus className="w-4 h-4 text-[#4cc38a]" strokeWidth={1.5} />
+                  <span>Add goal target</span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs text-[#a1a1a6] mb-1.5">
+                      Goal title
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={newGoalTitle}
+                      onChange={(e) => setNewGoalTitle(e.target.value)}
+                      placeholder="Family home down payment"
+                      className="w-full h-9 px-3 ledger-input text-xs"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs text-[#a1a1a6] mb-1.5">
+                      Goal category
+                    </label>
+                    <select
+                      value={newGoalType}
+                      onChange={(e) => setNewGoalType(e.target.value)}
+                      className="w-full h-9 px-3 ledger-input text-xs"
+                    >
+                      <option value="Retirement">Retirement</option>
+                      <option value="Real Estate">Real Estate</option>
+                      <option value="Education">Education</option>
+                      <option value="Wealth Accumulation">Wealth Accumulation</option>
+                      <option value="Emergency Fund">Emergency Fund</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs text-[#a1a1a6] mb-1.5">
+                      Target amount (₹)
+                    </label>
+                    <input
+                      type="number"
+                      required
+                      min="1000"
+                      value={newGoalTarget}
+                      onChange={(e) => setNewGoalTarget(e.target.value)}
+                      placeholder="5000000"
+                      className="w-full h-9 px-3 ledger-input text-xs tabular-nums"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs text-[#a1a1a6] mb-1.5">
+                      Horizon (months)
+                    </label>
+                    <input
+                      type="number"
+                      required
+                      min="1"
+                      value={newGoalHorizonMonths}
+                      onChange={(e) => setNewGoalHorizonMonths(e.target.value)}
+                      placeholder="60"
+                      className="w-full h-9 px-3 ledger-input text-xs tabular-nums"
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isAddingGoal}
+                  className="btn-accent h-9 px-4 text-xs cursor-pointer disabled:opacity-60"
+                >
+                  {isAddingGoal ? "Adding goal..." : "Add goal target"}
+                </button>
+              </form>
+            </section>
+          </div>
+
+          {/* Right 5 cols: Risk Calibration */}
+          <div className="lg:col-span-5">
+            <section className="rounded-2xl bg-[#19191b] border border-[rgba(237,237,237,0.08)] p-6">
+              <div className="flex items-center justify-between pb-4 border-b border-[rgba(237,237,237,0.08)] mb-5">
+                <div>
+                  <h2 className="text-base font-medium text-[#ededed]">
+                    Risk calibration
+                  </h2>
+                  <p className="text-xs text-[#85858b] mt-0.5">
+                    SEBI-standard risk tolerance questionnaire
+                  </p>
+                </div>
+                {riskAssessment && (
+                  <span className="font-mono text-xs text-[#4cc38a] capitalize">
+                    {riskAssessment.risk_category}
+                  </span>
+                )}
+              </div>
+
+              {riskAssessment && (
+                <div className="p-4 rounded-xl bg-[#141415] border border-[rgba(237,237,237,0.08)] mb-6 flex items-center justify-between">
+                  <div>
+                    <span className="text-xs text-[#85858b] block">
+                      Current risk score
+                    </span>
+                    <div className="text-2xl font-medium text-[#ededed] tabular-nums mt-0.5">
+                      {riskAssessment.risk_score} / 20
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-md bg-[#4cc38a]/10 border border-[#4cc38a]/25 font-mono text-xs text-[#4cc38a] capitalize">
+                    {riskAssessment.risk_category}
+                  </span>
+                </div>
+              )}
+
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-xs font-medium text-[#a1a1a6] mb-1.5">
+                    1. Investment experience
+                  </label>
+                  <select
+                    value={riskAnswers.investment_experience}
+                    onChange={(e) =>
+                      setRiskAnswers({
+                        ...riskAnswers,
+                        investment_experience: parseInt(e.target.value),
+                      })
+                    }
+                    className="w-full h-10 px-3 ledger-input text-xs"
+                  >
+                    <option value={0}>Novice (FDs &amp; savings only) [0 pts]</option>
+                    <option value={1}>Beginner (Mutual funds under 2 yrs) [1 pt]</option>
+                    <option value={2}>Intermediate (Stocks &amp; MFs 2-5 yrs) [2 pts]</option>
+                    <option value={3}>Advanced (Active portfolio over 5 yrs) [3 pts]</option>
+                    <option value={4}>Expert (Derivatives, PE, real estate) [4 pts]</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-[#a1a1a6] mb-1.5">
+                    2. Primary horizon
+                  </label>
+                  <select
+                    value={riskAnswers.time_horizon}
+                    onChange={(e) =>
+                      setRiskAnswers({
+                        ...riskAnswers,
+                        time_horizon: parseInt(e.target.value),
+                      })
+                    }
+                    className="w-full h-10 px-3 ledger-input text-xs"
+                  >
+                    <option value={0}>Less than 1 year (high liquidity) [0 pts]</option>
+                    <option value={1}>1 to 3 years [1 pt]</option>
+                    <option value={2}>3 to 5 years [2 pts]</option>
+                    <option value={3}>5 to 10 years [3 pts]</option>
+                    <option value={4}>More than 10 years [4 pts]</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-[#a1a1a6] mb-1.5">
+                    3. Reaction to 20% portfolio drawdown
+                  </label>
+                  <select
+                    value={riskAnswers.loss_reaction}
+                    onChange={(e) =>
+                      setRiskAnswers({
+                        ...riskAnswers,
+                        loss_reaction: parseInt(e.target.value),
+                      })
+                    }
+                    className="w-full h-10 px-3 ledger-input text-xs"
+                  >
+                    <option value={0}>Liquidate everything immediately [0 pts]</option>
+                    <option value={1}>Move part to fixed deposits [1 pt]</option>
+                    <option value={2}>Hold and wait for recovery [2 pts]</option>
+                    <option value={3}>Invest moderately more at lower levels [3 pts]</option>
+                    <option value={4}>Deploy spare liquidity aggressively [4 pts]</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-[#a1a1a6] mb-1.5">
+                    4. Growth preference
+                  </label>
+                  <select
+                    value={riskAnswers.growth_preference}
+                    onChange={(e) =>
+                      setRiskAnswers({
+                        ...riskAnswers,
+                        growth_preference: parseInt(e.target.value),
+                      })
+                    }
+                    className="w-full h-10 px-3 ledger-input text-xs"
+                  >
+                    <option value={0}>Preserve capital strictly (~5-6%) [0 pts]</option>
+                    <option value={1}>Modest growth with low drawdowns [1 pt]</option>
+                    <option value={2}>Balanced return (inflation + 4%) [2 pts]</option>
+                    <option value={3}>High growth with moderate volatility [3 pts]</option>
+                    <option value={4}>Maximum long-term compounding [4 pts]</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-[#a1a1a6] mb-1.5">
+                    5. Income stability
+                  </label>
+                  <select
+                    value={riskAnswers.financial_stability}
+                    onChange={(e) =>
+                      setRiskAnswers({
+                        ...riskAnswers,
+                        financial_stability: parseInt(e.target.value),
+                      })
+                    }
+                    className="w-full h-10 px-3 ledger-input text-xs"
+                  >
+                    <option value={0}>Variable or commission-dependent [0 pts]</option>
+                    <option value={1}>Freelance or contract income [1 pt]</option>
+                    <option value={2}>Private sector salaried [2 pts]</option>
+                    <option value={3}>Established corporate or practice [3 pts]</option>
+                    <option value={4}>Tenured or multiple passive streams [4 pts]</option>
+                  </select>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleSubmitRisk}
+                  disabled={isSubmittingRisk}
+                  className="w-full h-10 btn-accent text-sm cursor-pointer disabled:opacity-60 mt-2"
+                >
+                  {isSubmittingRisk ? "Evaluating..." : "Calibrate & save risk tier"}
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </AppShell>
     </ProtectedRoute>
   );
 }
