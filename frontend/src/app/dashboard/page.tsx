@@ -77,7 +77,7 @@ export default function DashboardPage() {
       try {
         const res = await apiRequest<FinancialContextData>("/financial-analysis/me");
         setData(res);
-        setHasProfile(true);
+        setHasProfile(Boolean(res?.profile));
       } catch (err: any) {
         if (err.message && err.message.includes("404")) {
           setHasProfile(false);

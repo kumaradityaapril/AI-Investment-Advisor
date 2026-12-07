@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import AppShell from "@/components/AppShell";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { apiRequest } from "@/lib/api";
@@ -31,10 +31,23 @@ interface GoalItem {
 }
 
 interface RiskAssessmentData {
-  id: number;
+  id?: number;
   risk_score: number;
   risk_category: "conservative" | "moderate" | "aggressive";
   assessed_at: string;
+  answers?: {
+    investment_experience: number;
+    time_horizon: number;
+    loss_reaction: number;
+    growth_preference: number;
+    financial_stability: number;
+  };
+}
+
+interface FinancialContextSnapshot {
+  profile?: ProfileData | null;
+  goals?: GoalItem[];
+  risk_assessment?: RiskAssessmentData | null;
 }
 
 export default function ProfilePage() {
@@ -73,48 +86,52 @@ export default function ProfilePage() {
     text: string;
   } | null>(null);
 
-  const fetchProfileAndGoals = useCallback(async () => {
-    setIsLoading(true);
-    try {
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadProfileContext() {
       try {
-        const pData = await apiRequest<ProfileData>("/profile/me");
-        if (pData) {
+        const ctx = await apiRequest<FinancialContextSnapshot>(
+          "/financial-analysis/me"
+        );
+        if (cancelled) return;
+
+        if (ctx.profile) {
           setProfile({
-            age: pData.age ?? 28,
-            monthly_income: pData.monthly_income ?? 0,
-            monthly_expenses: pData.monthly_expenses ?? 0,
-            savings: pData.savings ?? 0,
-            existing_investments: pData.existing_investments ?? 0,
-            monthly_investment_capacity: pData.monthly_investment_capacity ?? 0,
+            age: ctx.profile.age ?? 28,
+            monthly_income: ctx.profile.monthly_income ?? 0,
+            monthly_expenses: ctx.profile.monthly_expenses ?? 0,
+            savings: ctx.profile.savings ?? 0,
+            existing_investments: ctx.profile.existing_investments ?? 0,
+            monthly_investment_capacity:
+              ctx.profile.monthly_investment_capacity ?? 0,
           });
         }
-      } catch {
-        // Profile not created yet
-      }
 
-      try {
-        const gData = await apiRequest<GoalItem[]>("/goals");
-        setGoals(gData || []);
-      } catch {
-        // ignore
-      }
+        if (Array.isArray(ctx.goals)) {
+          setGoals(ctx.goals);
+        }
 
-      try {
-        const rData = await apiRequest<RiskAssessmentData>("/risk-assessments/latest");
-        if (rData) {
-          setRiskAssessment(rData);
+        if (ctx.risk_assessment) {
+          setRiskAssessment(ctx.risk_assessment);
+          if (ctx.risk_assessment.answers) {
+            setRiskAnswers(ctx.risk_assessment.answers);
+          }
         }
       } catch {
-        // ignore
+        // Ignore initial load failure; user can still submit baseline
+      } finally {
+        if (!cancelled) {
+          setIsLoading(false);
+        }
       }
-    } finally {
-      setIsLoading(false);
     }
-  }, []);
 
-  useEffect(() => {
-    fetchProfileAndGoals();
-  }, [fetchProfileAndGoals]);
+    loadProfileContext();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const incomeNum = Number(profile.monthly_income) || 0;
   const expenseNum = Number(profile.monthly_expenses) || 0;
@@ -146,10 +163,10 @@ export default function ProfilePage() {
         type: "success",
         text: "Financial baseline saved to database.",
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       setStatusMessage({
         type: "error",
-        text: err.message || "Failed to update profile.",
+        text: err instanceof Error ? err.message : "Failed to update profile.",
       });
     } finally {
       setIsSavingProfile(false);
@@ -185,10 +202,10 @@ export default function ProfilePage() {
         type: "success",
         text: `Goal "${created.title}" registered.`,
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       setStatusMessage({
         type: "error",
-        text: err.message || "Failed to create goal.",
+        text: err instanceof Error ? err.message : "Failed to create goal.",
       });
     } finally {
       setIsAddingGoal(false);
@@ -200,10 +217,10 @@ export default function ProfilePage() {
       await apiRequest(`/goals/${goalId}`, { method: "DELETE" });
       setGoals((prev) => prev.filter((g) => g.id !== goalId));
       setStatusMessage({ type: "success", text: "Goal removed." });
-    } catch (err: any) {
+    } catch (err: unknown) {
       setStatusMessage({
         type: "error",
-        text: err.message || "Could not delete goal.",
+        text: err instanceof Error ? err.message : "Could not delete goal.",
       });
     }
   };
@@ -222,10 +239,10 @@ export default function ProfilePage() {
         type: "success",
         text: `Risk assessment updated: ${res.risk_category} (${res.risk_score}/20).`,
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       setStatusMessage({
         type: "error",
-        text: err.message || "Failed to evaluate risk.",
+        text: err instanceof Error ? err.message : "Failed to evaluate risk.",
       });
     } finally {
       setIsSubmittingRisk(false);
